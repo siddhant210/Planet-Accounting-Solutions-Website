@@ -1,0 +1,170 @@
+// Product, add-on and legal pages. Each page is { slug, title, summary, sections }.
+// Section types: text | checks | features | pricing | faqs | cta   (rendered by components/PageSections.jsx)
+// Prices are shown exactly as written here, so check them before publishing.
+
+const tssFeatures = ["Free upgrades to all major release", "Connected Services for GST, Banking and WhatsApp Business", "Anytime, Anywhere Access to reports and TallyPrime", "Online Data Sync and consolidation"];
+const tss = (name, price, hot) => ({ name, price, unit: "+18% GST", features: tssFeatures, button: "Renew Now", hot });
+
+const cloudPacks = [
+  ["Personal (For 1 User)", "600", "2 vCPU", "4 GB RAM", "5 GB Storage", "5 GB Backup Storage"],
+  ["Regular (For 2 User)", "600", "2 vCPU", "5 GB RAM", "5 GB Storage", "5 GB Backup Storage", true],
+  ["Regular Plus (For 4 User)", "450", "2 vCPU", "9 GB RAM", "10 GB Storage", "10 GB Backup Storage"],
+  ["Regular Pro (For 8 User)", "450", "4 vCPU", "17 GB RAM", "20 GB Storage", "20 GB Backup Storage"],
+  ["Performance (For 12 User)", "450", "8 vCPU", "32 GB RAM", "40 GB Storage", "40 GB Backup Storage"],
+  ["Performance Plus (For 16 User)", "450", "8 vCPU", "32 GB RAM", "40 GB Storage", "40 GB Backup Storage"],
+].map(([name, price, a, b, c, d, hot]) => ({ name, price, unit: "/user/month +18% GST", features: [a, b, c, d], button: "Buy Now", hot }));
+
+export const products = [
+  {
+    slug: "tss",
+    title: "Tally Software Services (TSS)",
+    summary: "Subscription for upgrades, connected GST, e-invoicing, e-way bills, remote access, data sync and banking services. From ₹4,500/year.",
+    sections: [
+      { type: "text", lead: true, text: "A software subscription for a collection of services that add great value to your TallyPrime, with the latest technology and statutory updates, upgrades, and connected features." },
+      { type: "checks", heading: "Connected GST experience", items: ["Upload GSTR-1 and GSTR-3B data directly from TallyPrime", "File and sign GSTR-1 without visiting the GST portal", "Download and auto-reconcile GSTR-2A, 2B, 3B and 1 across periods and GSTINs", "Create ledgers by fetching GST details from the portal, singly or in bulk from Excel", "Verify GSTIN status and view a party’s return filing history"] },
+      { type: "checks", heading: "E-invoices and e-way bills", items: ["Generate for a single, multiple or selected invoices", "Print IRN, QR code and e-way bill number automatically", "Generate e-way bill with the e-invoice or separately", "Exclusive e-way bill and e-invoice status report", "Extend, cancel and update e-way bill details online", "Offline generation for exigency cases"] },
+      { type: "features", heading: "More in TSS", items: [
+        ["TallyPrime with WhatsApp", "Share invoices, orders and reports as PDF, JPEG or Excel, with templates and an inbox."],
+        ["Business reports anywhere", "View receivables, payables, stock, registers, P&L and balance sheet in a browser while data stays with you."],
+        ["Digital payment request", "PayU and Razorpay integration, payment QR and links on invoices, and easy reconciliation."],
+        ["Banking and payment", "Latest cheque formats and automatic bank reconciliation."],
+        ["Online data synchronisation", "Consolidate head office and branch data on demand with control over direction."],
+        ["Remote access", "Round-the-clock access, on-the-go entries, and audit access for your CA."],
+        ["Product updates", "New enhancements and major releases with the latest statutory changes."],
+      ] },
+      { type: "pricing", heading: "Renew your TSS", note: "Prices exclude 18% GST.", groups: [
+        { label: "1 year", tiers: [tss("Silver", "4,500"), tss("Gold", "13,500", true), tss("Auditor", "6,750")] },
+        { label: "2 years", tiers: [tss("Silver", "8,100"), tss("Gold", "24,300", true), tss("Auditor", "12,150")] },
+      ] },
+    ],
+  },
+  {
+    slug: "cloud",
+    title: "TallyPrime Cloud Access",
+    summary: "24×7 cloud access on Oracle Cloud Infrastructure with dual-layer security and automatic backups. From ₹450 per user per month.",
+    sections: [
+      { type: "text", lead: true, text: "24×7 cloud access with unlimited usage. Reliable, secure, simple and affordable." },
+      { type: "text", text: "Work with TallyPrime anytime, anywhere on Windows and Linux, or on macOS via a browser. Hosted on Oracle Cloud Infrastructure (OCI), it gives secure real-time collaboration, easy data access and hassle-free IT management." },
+      { type: "features", items: [
+        ["Access from anywhere", "Use web browsers or a virtual client, with your data protected on OCI."],
+        ["Dual-layer security", "Tally.NET credentials plus a Secure PIN, resettable from the Virtual Client or SSP."],
+        ["Self Service Portal", "Manage users, systems and backups from one intuitive portal."],
+        ["Automatic encrypted backups", "Backed up from your first connection, stored in the cloud and restorable through SSP."],
+        ["Selective data sharing", "Allowed, Disallowed, or Allowed in TallyPrime only, assigned to many users at once."],
+        ["Effortless upgrades", "Access the latest release and earlier releases without extra support."],
+        ["Integrated productivity tools", "View, edit and save documents with LibreOffice and handy accessories."],
+        ["Affordable and scalable", "Plans that grow with your business."],
+      ] },
+      { type: "pricing", heading: "TallyPrime Cloud user packs", note: "Per user, per month, +18% GST. Available in 3, 6 and 12 months subscription periods.", groups: [{ tiers: cloudPacks }] },
+      { type: "faqs", heading: "FAQs", items: [
+        ["What is the cost of TallyPrime Cloud Access?", "Plans start from ₹450 per user per month depending on the pack. Message us for the best fit."],
+        ["Can I buy only Cloud Access without a TallyPrime licence?", "Please ask our team to confirm the current eligibility for your setup."],
+        ["How do I access this solution?", "Through a web browser or the virtual client, signing in with your Tally.NET credentials and Secure PIN."],
+        ["What are the benefits of TallyPrime Cloud Access?", "Anywhere access, dual-layer security, automatic backups, selective data sharing and simple upgrades."],
+      ] },
+    ],
+  },
+  {
+    slug: "whatsapp",
+    title: "TallyPrime with WhatsApp",
+    summary: "Share invoices, orders and reports from TallyPrime to WhatsApp, with payment links and an inbox. From ₹1,300/year.",
+    sections: [
+      { type: "text", lead: true, text: "Integrate WhatsApp with TallyPrime for instant and secure communication, starting at just ₹1,300/year." },
+      { type: "features", items: [
+        ["Quick document sharing", "Share invoices, orders and reports with a single click."],
+        ["Bulk communication", "Share documents or message many customers at once."],
+        ["Multiple formats", "PDF, JPEG and Excel."],
+        ["Invoices to payment collection", "Embedded payment links and QR codes in invoices."],
+        ["Ready-to-use templates", "Pre-defined, approved templates, personalised per party."],
+        ["Dedicated inbox", "Manage all incoming customer messages in one WhatsApp inbox."],
+      ] },
+      { type: "pricing", heading: "Pricing", groups: [{ tiers: [
+        { name: "Recharge wallet", price: "675", unit: "+18% GST", features: ["INR 675 + 18% GST (INR 122)", "Keeps your messaging running"], button: "Buy Now" },
+        { name: "Recharge wallet", price: "2,700", unit: "+18% GST", features: ["INR 2,700 + 18% GST (INR 486)", "Best for high volumes"], button: "Buy Now", hot: true },
+        { name: "Renew subscription", price: "1,300", unit: "/year +18% GST", features: ["INR 234 GST per year", "Active WhatsApp for Business subscription"], button: "Renew Now" },
+      ] }] },
+      { type: "faqs", heading: "FAQs", items: [
+        ["Is customer support available?", "For integration support, contact pramod.tailor@planetsol.co.in or call +91 92233 00465."],
+        ["Do I need additional software?", "No. You just need a WhatsApp for Business account."],
+        ["Is there a limit on recipients?", "There is no limit to the number of recipients in a single document."],
+        ["Is it secure for sensitive business data?", "The WhatsApp Business API prioritises data security, keeping your communication private and protected."],
+      ] },
+    ],
+  },
+  {
+    slug: "server",
+    title: "TallyPrime Server",
+    summary: "Client-server architecture with high concurrency and monitoring for growing medium and large businesses.",
+    sections: [
+      { type: "text", lead: true, text: "Unleash the power of TallyPrime with a client-server architecture." },
+      { type: "text", text: "TallyPrime Server offers data server capabilities over the Gold licence, giving greater concurrency, secured data access and advanced monitoring. It is an enterprise-class product for fast-growing medium and large businesses." },
+      { type: "features", items: [
+        ["High concurrency", "Multiple users load companies, save transactions, export, print, import and back up at once without downtime, on real-time data."],
+        ["Secured by design", "Access data by server name, with backup and restore controlled by server-level permissions."],
+        ["High reliability", "Keep recording transactions or viewing reports during backup, with zero downtime."],
+        ["Process optimisation", "Monitor sessions, see who is logged in, and disconnect users when required."],
+      ] },
+      { type: "checks", heading: "Is it right for you?", items: ["You are a growing business with 10+ employees working simultaneously", "Many users share one data set and an administrator must manage access and monitor activity", "You have branches and a head office, with branch transactions consolidated at head office"] },
+      { type: "text", heading: "Pricing", text: "For medium and large enterprises. TallyPrime Server works with a TallyPrime Gold licence." },
+      { type: "cta", label: "Get price on WhatsApp", message: "I want pricing for TallyPrime Server" },
+      { type: "faqs", heading: "FAQs", items: [
+        ["Is it suitable for multiple users?", "Yes. If 10+ employees work simultaneously, it ensures multi-user access without slowdowns."],
+        ["Can I control and monitor access?", "Yes. An administrator can manage access and monitor activity centrally."],
+        ["Does it help with multiple branches?", "Yes, with consolidation to head office while local users keep working smoothly."],
+        ["Is it the right fit?", "Ideal for multiple users needing seamless access, high reliability and secure data control."],
+      ] },
+    ],
+  },
+  {
+    slug: "tallydrive",
+    title: "TallyDrive",
+    summary: "Secure cloud backup for TallyPrime with up to 3 GB free with an active TSS.",
+    sections: [
+      { type: "text", lead: true, text: "Secure cloud backup for TallyPrime. Get up to 3 GB free with an active TSS." },
+      { type: "features", items: [
+        ["Automatic cloud backups", "Daily, weekly or monthly, with no manual effort."],
+        ["Easy data recovery", "Restore the latest or any previous version."],
+        ["Smart incremental backups", "Saves only changed data to cut time and storage."],
+        ["Secure cloud storage", "Protected from local system failures."],
+        ["Compressed and shareable", "Up to 10× compression for storage and sharing with your CA."],
+      ] },
+      { type: "pricing", heading: "Storage", groups: [{ tiers: [
+        { name: "Free with active TSS", price: "1 GB", unit: "free", currency: "", features: ["Single-user TallyPrime", "3 GB for multi-user TallyPrime"], button: "Ask about TallyDrive" },
+        { name: "Additional storage", price: "1,200", unit: "/year", features: ["10 GB", "Starting price per year"], button: "Buy Now", hot: true },
+      ] }] },
+      { type: "faqs", heading: "FAQs", items: [
+        ["How do I back up to the cloud?", "Schedule automatic backups in TallyPrime and choose TallyDrive as the destination."],
+        ["Is it safe?", "Yes. It uses secure cloud infrastructure to protect data from crashes and accidental loss."],
+        ["Do I need TSS?", "Yes, an active TSS subscription is required."],
+        ["Can I restore older backups?", "Yes, the latest or any previous version."],
+        ["What if my TSS expires?", "Backups stay for 90 days, but backup and restore need TSS renewal."],
+      ] },
+    ],
+  },
+];
+
+export const addons = [
+  { slug: "transport", title: "Transport Module", summary: "Manage owned and hired vehicle expenses in TallyPrime, including freight accounting, GST, TDS and transport details.", sections: [
+    { type: "text", text: "Manage owned and hired vehicle expenses in TallyPrime, including freight accounting, GST, TDS and transport details for accurate reporting and compliance." },
+    { type: "cta", label: "Request this add-on", message: "I want the Transport Module" } ] },
+  { slug: "society", title: "Housing Society Module", summary: "Maintain society accounting with auto bill generation and much more.", sections: [
+    { type: "text", text: "Maintain society accounting with auto bill generation and much more." },
+    { type: "cta", label: "Request this add-on", message: "I want the Housing Society Module" } ] },
+];
+
+// Draft legal text. Replace with your real policies after legal review.
+const draft = { type: "note", text: "Draft text for your review. Please have it checked by your legal advisor before publishing." };
+export const legal = [
+  { slug: "terms", title: "Terms of service", sections: [draft,
+    { type: "text", heading: "Services", text: "Planet Accounting Solutions provides Tally licences, cloud, AMC, training, customisation and support as agreed in each quotation." },
+    { type: "text", heading: "Payments and renewals", text: "Fees, renewal dates and scope are confirmed in writing before work begins." },
+    { type: "text", heading: "Support", text: "Support is provided during business hours by phone, online and on-site where contracted." }] },
+  { slug: "refund", title: "Refund policy", sections: [draft,
+    { type: "text", heading: "Licences", text: "Licences issued by Tally Solutions follow the vendor’s own terms." },
+    { type: "text", heading: "Services", text: "Refund eligibility for training, customisation and cloud services depends on work delivered and is agreed in the quotation." }] },
+  { slug: "privacy", title: "Privacy policy", sections: [draft,
+    { type: "text", heading: "What we collect", text: "Details you share when requesting a quote or support, such as name, company, phone and email." },
+    { type: "text", heading: "How we use it", text: "To respond, deliver services and send updates you ask for. We do not sell personal data." }] },
+];
+
+export const allPages = [...products, ...addons, ...legal];

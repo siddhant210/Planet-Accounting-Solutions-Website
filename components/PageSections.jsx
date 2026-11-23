@@ -1,0 +1,50 @@
+// Renders the "sections" of a product, add-on or legal page defined in data/products.js.
+// Every price / enquiry button opens an email draft to company.email.
+import { pageNotes } from "@/data/site";
+import EmailButton from "./EmailButton";
+
+function Tier({ tier, page }) {
+  const currency = tier.currency ?? "₹";
+  const subject = `${tier.button} – ${page.title} (${tier.name})`;
+  const lines = [
+    `I am interested in: ${page.title} – ${tier.name}`,
+    `Price shown on your website: ${currency}${tier.price} ${tier.unit}`,
+    pageNotes[page.slug] || "",
+    "",
+    "Please confirm availability, the final amount including GST, and the next steps.",
+  ];
+  return (
+    <div className={"pc" + (tier.hot ? " hot" : "")}>
+      <h3>{tier.name}</h3>
+      <div className="n">{currency}{tier.price}<small> {tier.unit}</small></div>
+      <ul>{tier.features.map((f) => <li key={f}>{f}</li>)}</ul>
+      <EmailButton className="btn or" subject={subject} lines={lines}>{tier.button}</EmailButton>
+    </div>
+  );
+}
+
+function Section({ s, page }) {
+  const head = s.heading && <h2>{s.heading}</h2>;
+  switch (s.type) {
+    case "text": return <>{head}<p className={s.lead ? "lead" : undefined}>{s.text}</p></>;
+    case "note": return <div className="note">{s.text}</div>;
+    case "checks": return <>{head}<ul className="ck">{s.items.map((i) => <li key={i}>{i}</li>)}</ul></>;
+    case "features": return <>{head}<div className="fl">{s.items.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}</div></>;
+    case "faqs": return <>{head}{s.items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</>;
+    case "cta": return (
+      <p><EmailButton className="btn or" subject={`Enquiry – ${page.title}`} lines={[s.message + ".", pageNotes[page.slug] || "", "", "Please share the details and pricing."]}>{s.label}</EmailButton></p>
+    );
+    case "pricing": return (
+      <>{head}{s.note && <p>{s.note}</p>}
+        {s.groups.map((g, i) => (
+          <div key={i}>{g.label && <b>{g.label}</b>}<div className="pr">{g.tiers.map((t, j) => <Tier key={j} tier={t} page={page} />)}</div></div>
+        ))}
+      </>
+    );
+    default: return null;
+  }
+}
+
+export default function PageSections({ page }) {
+  return page.sections.map((s, i) => <Section key={i} s={s} page={page} />);
+}
