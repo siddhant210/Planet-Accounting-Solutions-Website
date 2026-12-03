@@ -386,3 +386,113 @@ footer:after { content: ""; position: absolute; left: 0; right: 0; top: 0; heigh
   .em-box { width: 100%; border-radius: 24px 24px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); animation-name: emsheet; }
 }
 @keyframes emsheet { from { transform: translateY(100%) } }
+/* =========================================================
+   DEC 2026 UPDATE: social links, stronger card buttons,
+   service WhatsApp buttons, spam check, small polish
+   ========================================================= */
+
+/* ---- Social links ---- */
+.top-r { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.soc { display: flex; align-items: center; gap: 8px; }
+.soc a { display: inline-grid; place-items: center; transition: transform .2s, background .2s, color .2s, border-color .2s; }
+.soc-top { gap: 4px; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .22); }
+.soc-top a { width: 26px; height: 26px; border-radius: 50%; color: #e4efeb; }
+.soc-top a:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.soc-foot { margin-top: 10px; gap: 10px; }
+.soc-foot a { width: 40px; height: 40px; border-radius: 12px; color: #dbe9e4; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); padding: 0; }
+.soc-foot a:hover { transform: translateY(-3px); color: #fff; background: rgba(131, 194, 179, .22); border-color: rgba(178, 218, 205, .45); }
+footer .soc-foot a:hover { transform: translateY(-3px); }
+.fol { margin: 18px 0 0; font-weight: 700; color: #fff; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.soc-menu { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); justify-content: center; gap: 10px; }
+.mm .soc-menu a { display: inline-flex; gap: 7px; padding: 9px 14px; border-radius: 99px; font-size: 14px; font-weight: 700; border: 1px solid var(--gb); background: var(--glass); color: var(--pr); }
+
+/* ---- Card call-to-action buttons (products, services, add-ons) ---- */
+a.card { color: inherit; cursor: pointer; }
+.card .cta {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: auto; align-self: flex-start;
+  padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 14.5px; line-height: 1.2; color: #fff;
+  background: linear-gradient(135deg, #287a73, #477f8b);
+  box-shadow: 0 6px 16px rgba(40, 122, 115, .24), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .2s, box-shadow .2s, filter .2s, background .2s, color .2s;
+}
+.card > p { margin-bottom: 22px; }
+.btn, .cap .btn { font-family: Manrope, system-ui, sans-serif; }
+.card .cta svg { flex: none; transition: transform .25s; }
+.card:hover .cta, .card .cta:hover, .card .cta:focus-visible { filter: brightness(1.08); box-shadow: 0 10px 24px rgba(40, 122, 115, .32), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.card:hover .cta svg:last-child, .card .cta:hover svg:last-child { transform: translateX(4px); }
+/* gentle "look at me" shimmer on product buttons */
+.pcard .cta:not(.ghost) { position: relative; overflow: hidden; }
+.pcard .cta:not(.ghost):after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent); transform: skewX(-20deg); animation: shine 4.5s ease-in-out infinite; }
+.grid > :nth-child(2) .cta:after { animation-delay: .6s; } .grid > :nth-child(3) .cta:after { animation-delay: 1.2s; }
+.grid > :nth-child(4) .cta:after { animation-delay: 1.8s; } .grid > :nth-child(5) .cta:after { animation-delay: 2.4s; }
+@keyframes shine { 0%, 60% { left: -60%; } 85%, 100% { left: 130%; } }
+.card .cta.ghost { color: var(--pr); background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.card:hover .cta.ghost { color: #fff; background: linear-gradient(135deg, #287a73, #477f8b); box-shadow: 0 8px 20px rgba(40, 122, 115, .26); }
+
+/* Price badge on product cards */
+.badge { align-self: flex-start; margin-bottom: 14px; padding: 5px 11px; border-radius: 99px; font-size: 12.5px; font-weight: 800; letter-spacing: .01em; color: var(--pr); background: rgba(57, 139, 126, .11); border: 1px solid rgba(57, 139, 126, .22); }
+
+/* Service cards: WhatsApp button */
+.scard .wa-cta { color: #1d6b49; background: rgba(30, 145, 91, .1); box-shadow: inset 0 0 0 1.5px rgba(30, 145, 91, .45); }
+:root[data-theme="dark"] .scard .wa-cta { color: #8fe0b6; background: rgba(30, 145, 91, .14); box-shadow: inset 0 0 0 1.5px rgba(105, 205, 150, .4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scard .wa-cta { color: #8fe0b6; background: rgba(30, 145, 91, .14); box-shadow: inset 0 0 0 1.5px rgba(105, 205, 150, .4); } }
+.scard:hover .wa-cta, .scard .wa-cta:hover, .scard .wa-cta:focus-visible { color: #fff !important; background: #1e915b !important; box-shadow: 0 10px 24px rgba(30, 125, 82, .3) !important; }
+
+/* ---- Quick check (captcha) ---- */
+.cap { display: grid; gap: 10px; margin-top: 4px; padding: 16px; border-radius: 16px; background: var(--glass); border: 1px solid var(--gb); }
+.cap-h { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; color: var(--pr); }
+.cap-h b { color: var(--tx); font-size: 15px; }
+.cap-h span { grid-column: 1 / -1; color: var(--mu); font-size: 13px; line-height: 1.45; margin-top: 2px; }
+.cap-row { display: flex; gap: 8px; align-items: center; }
+.cap-img { flex: 1; min-height: 56px; display: grid; place-items: center start; }
+.cap-img img { display: block; border-radius: 10px; border: 1px solid var(--gb); max-width: 100%; height: auto; }
+.cap-txt { font: 800 24px/56px Manrope, system-ui, sans-serif; letter-spacing: .08em; padding: 0 16px; border-radius: 10px; background: #eef4f2; color: #24343b; }
+.cap-load { color: var(--mu); font-size: 14px; }
+.cap-new { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gb); background: var(--glass2); color: var(--pr); cursor: pointer; transition: transform .3s; }
+.cap-new:hover { transform: rotate(-120deg); }
+.cap input { flex: 1; min-width: 0; }
+.cap .btn { flex: none; padding: 12px 18px; }
+.cap .btn:disabled { opacity: .6; cursor: default; transform: none; }
+.cap-err { margin: 0; color: #b64545; font-size: 13.5px; font-weight: 700; }
+.cap-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; opacity: 0 !important; }
+.em-box .cap { margin-top: 6px; }
+.m.cap-m { max-width: 100%; width: min(420px, 100%); padding: 6px; }
+.m.cap-m .cap { background: transparent; border: 0; padding: 10px; }
+
+/* ---- Chat: typing dots ---- */
+.m.typing { display: inline-flex; gap: 5px; align-items: center; padding: 14px 16px; width: fit-content; }
+.m.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--g1); opacity: .35; animation: dots 1.2s infinite; }
+.m.typing i:nth-child(2) { animation-delay: .2s; } .m.typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes dots { 30% { opacity: 1; transform: translateY(-3px); } }
+
+/* ---- Small polish ---- */
+.card h3 { line-height: 1.25; }
+.sg div { transition: transform .25s; } .sg div:hover { transform: translateY(-3px); }
+header { transition: box-shadow .25s; }
+.nl a { position: relative; }
+.nl a:after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--g1), var(--g3)); transform: scaleX(0); transition: transform .25s; }
+.nl a:hover:after { transform: scaleX(1); }
+.tm .card { padding-top: 46px; }
+.tm .card:after { content: "“"; position: absolute; left: 22px; top: 2px; width: auto; height: auto; right: auto; background: none; font: 800 64px/1 Georgia, serif; color: var(--g1); opacity: .25; border-radius: 0; }
+.tm .card:hover:after { opacity: .4; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .top-r { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .top .w { justify-content: center; }
+  .top-r { gap: 8px; justify-content: center; }
+  .top .w .top-r > span:first-child { display: inline; }
+  .soc-top { padding-left: 8px; }
+  .card .cta { align-self: stretch; justify-content: center; padding: 13px 16px; }
+  .badge { font-size: 12px; }
+  .cap-row:last-of-type { flex-wrap: wrap; }
+  .cap .btn { flex: 1 1 100%; }
+  .soc-foot a { width: 44px; height: 44px; }
+}
+@media (max-width: 420px) {
+  .top-r > span:first-child { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .pcard .cta:after { display: none; } }
+@media (hover: none) { .card:hover .cta svg:last-child { transform: none; } }

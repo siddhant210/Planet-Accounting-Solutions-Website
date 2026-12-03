@@ -3,6 +3,7 @@
 // The links come from `nav` in data/site.js.
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import SocialLinks from "./SocialLinks";
 
 export default function MobileMenu({ items }) {
   const [open, setOpen] = useState(false);
@@ -20,6 +21,7 @@ export default function MobileMenu({ items }) {
         <div className="mm" onClick={() => setOpen(false)}>
           {items.map((n) => <Link key={n.label} href={n.href}>{n.label}</Link>)}
           <Link className="btn or" href="/#quote">Get a free quote</Link>
+          <SocialLinks variant="menu" />
         </div>
       )}
     </>

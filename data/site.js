@@ -9,7 +9,14 @@ export const company = {
   whatsapp: "919223300465",
 };
 
-// WhatsApp is now used only for the floating chat button.
+// Social media profiles: shown in the top bar, footer and mobile menu. Edit or remove links here.
+export const socials = [
+  { name: "Instagram", href: "https://www.instagram.com/planetaccountingsolutions/" },
+  { name: "Facebook", href: "https://www.facebook.com/PlanetTallyPrime/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/planet-accoutung-9a2101240/" },
+];
+
+// WhatsApp links: the floating button and the "View details and pricing" button on each service card.
 export const waLink = (message) => `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}`;
 
 // ---- Email drafts: every quote / price / query button opens a ready-made email to company.email ----
@@ -83,6 +90,10 @@ export const about = {
   ],
   points: ["5 Star Certified Partner", "Professional staff", "Awarded for best support", "Fair prices"],
 };
+
+// Each service card has a "View details and pricing" button that opens WhatsApp with this service named.
+export const serviceMessage = (title) =>
+  `Hello Planet Accounting Solutions, I am interested in "${title}". Please share the details and pricing.`;
 
 export const services = [
   { title: "Planet Cloud Services", text: "Get 24×7 support with scalable, secure Tally-on-Cloud services. Enjoy unlimited users, flexible upgrades, barcode printing, third-party app support, and dedicated account management, all with reliable data protection." },

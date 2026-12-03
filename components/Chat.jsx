@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import EmailButton from "./EmailButton";
+import Captcha, { getPass, clearPass } from "./Captcha";
 import { languages, chatText } from "@/data/chatText";
 
 export default function Chat() {
@@ -8,6 +9,8 @@ export default function Chat() {
   const [msgs, setMsgs] = useState([]); // the greeting is shown separately, so it follows the language
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [needCheck, setNeedCheck] = useState(false); // show the quick spam check before the first question
+  const pending = useRef(null);
   const log = useRef(null);
   const live = useRef({ msgs, busy, lang });
   live.current = { msgs, busy, lang };
@@ -17,7 +20,7 @@ export default function Chat() {
   useEffect(() => { try { const l = localStorage.getItem("planet-lang"); if (chatText[l]) setLang(l); } catch {} }, []);
   const pickLang = (code) => { setLang(code); try { localStorage.setItem("planet-lang", code); } catch {} };
 
-  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [msgs, busy]);
+  useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [msgs, busy, needCheck]);
   useEffect(() => {
     const onAsk = (e) => send(e.detail);
     window.addEventListener("planet-q", onAsk);
@@ -28,12 +31,16 @@ export default function Chat() {
     const content = (q ?? text).trim();
     const cur = live.current;
     if (!content || cur.busy) return;
+    const pass = getPass({ serverOnly: true });
+    if (!pass) { pending.current = content; setText(""); setNeedCheck(true); return; }
     const next = [...cur.msgs, { role: "user", content }];
     setMsgs(next); setText(""); setBusy(true);
     let reply = chatText[cur.lang].error;
     try {
-      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next, lang: cur.lang }) });
-      reply = (await r.json()).reply || reply;
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json", "x-planet-pass": pass }, body: JSON.stringify({ messages: next, lang: cur.lang }) });
+      const j = await r.json();
+      if (j.needCaptcha) { clearPass(); pending.current = content; setMsgs(cur.msgs); setBusy(false); setNeedCheck(true); return; }
+      reply = j.reply || reply;
     } catch {}
     setMsgs([...next, { role: "assistant", content: reply, question: content }]);
     setBusy(false);
@@ -62,11 +69,16 @@ export default function Chat() {
               {m.question && <> <EmailButton className="emlink" subject="Question from website chat" lines={["I have a question:", m.question, "", "Please reply by email or call me back."]}>{t.email}</EmailButton></>}
             </div>
           ))}
-          {busy && <div className="m bot">{t.thinking}</div>}
+          {busy && <div className="m bot typing" aria-label={t.thinking}><i /><i /><i /></div>}
+          {needCheck && (
+            <div className="m bot cap-m">
+              <Captcha compact onPass={() => { setNeedCheck(false); const q = pending.current; pending.current = null; if (q) setTimeout(() => send(q), 0); }} />
+            </div>
+          )}
         </div>
         <form className="in" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} lang={lang} />
-          <button className="btn" disabled={busy}>{t.send}</button>
+          <button className="btn" disabled={busy || needCheck}>{t.send}</button>
         </form>
       </div>
     </div>

@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { company, waLink } from "@/data/site";
 import { products, legal } from "@/data/products";
+import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   return (
     <>
       <footer><div className="w"><div className="g">
         <div>
-          <div className="brand" style={{ color: "#fff" }}><img src="/logo.png" alt="" style={{ width: 46, height: 46 }} /><span>{company.name}</span></div>
+          <div className="brand" style={{ color: "#fff" }}><img src="/logo.png" alt="" width="46" height="46" style={{ width: 46, height: 46 }} /><span>{company.name}</span></div>
           <p style={{ marginTop: 14 }}>Authorised Tally partner serving Navi Mumbai with licences, cloud, TSS, training and customisation.</p>
+          <p className="fol">Follow us</p>
+          <SocialLinks variant="foot" />
         </div>
         <div><h4>Company</h4><Link href="/#about">About us</Link><Link href="/#services">Services</Link><Link href="/#addons">Add-ons</Link><Link href="/#contact">Contact</Link></div>
         <div><h4>Products</h4>{products.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.title}</Link>)}</div>
@@ -17,9 +20,9 @@ export default function Footer() {
           <a href={`mailto:${company.email}`}>{company.email}</a>
           {company.phones.map((p) => <a key={p} href={`tel:${p.replace(/-/g, "")}`}>{p}</a>)}
         </div>
-      </div><div className="cp">© {company.name}. All rights reserved.</div></div></footer>
+      </div><div className="cp">© {new Date().getFullYear()} {company.name}. All rights reserved.</div></div></footer>
 
-      {/* Floating WhatsApp button: the only place WhatsApp is used. Everything else goes by email. */}
+      {/* Floating WhatsApp button */}
       <a className="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"
         href={waLink("Hello Planet Accounting Solutions, I would like to know more about your Tally services.")}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

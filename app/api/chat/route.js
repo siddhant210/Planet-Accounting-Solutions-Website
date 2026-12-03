@@ -1,4 +1,5 @@
 import { systemFor, answerFor } from "@/lib/assistant";
+import { checkPass } from "@/lib/captcha";
 
 // Planet AI chat endpoint, powered by Google Gemini.
 // The key is read from .env.local (GEMINI_API_KEY). It never goes to the browser.
@@ -17,6 +18,8 @@ function tooMany(ip) {
 }
 
 export async function POST(req) {
+  // Spam check: the visitor must have solved the quick check (components/Captcha.jsx) first
+  if (!checkPass(req.headers.get("x-planet-pass"))) return Response.json({ needCaptcha: true, reply: "Please complete the quick check first." }, { status: 401 });
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
   if (tooMany(ip)) return Response.json({ reply: "Too many questions in a short time. Please wait a minute, or email erp@planetsol.co.in." }, { status: 429 });
   if (Number(req.headers.get("content-length") || 0) > 20_000) return Response.json({ reply: "Message too long." }, { status: 413 });
@@ -37,7 +40,7 @@ export async function POST(req) {
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: systemFor(lang) }] },
           contents: clean,
-          generationConfig: { maxOutputTokens: 800 },
+          generationConfig: { maxOutputTokens: 1000 },
         }),
       });
       const j = await r.json();
