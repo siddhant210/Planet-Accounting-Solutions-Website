@@ -35,14 +35,27 @@ export default function Chat() {
     if (!pass) { pending.current = content; setText(""); setNeedCheck(true); return; }
     const next = [...cur.msgs, { role: "user", content }];
     setMsgs(next); setText(""); setBusy(true);
-    let reply = chatText[cur.lang].error;
+    let reply = "";
+    const show = (text) => setMsgs([...next, { role: "assistant", content: text, question: content }]);
     try {
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json", "x-planet-pass": pass }, body: JSON.stringify({ messages: next, lang: cur.lang }) });
-      const j = await r.json();
-      if (j.needCaptcha) { clearPass(); pending.current = content; setMsgs(cur.msgs); setBusy(false); setNeedCheck(true); return; }
-      reply = j.reply || reply;
+      if ((r.headers.get("content-type") || "").includes("application/json")) {
+        const j = await r.json();
+        if (j.needCaptcha) { clearPass(); pending.current = content; setMsgs(cur.msgs); setBusy(false); setNeedCheck(true); return; }
+        reply = j.reply || "";
+      } else {
+        // The answer streams in: show each piece as soon as it arrives
+        const reader = r.body.getReader();
+        const dec = new TextDecoder();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          reply += dec.decode(value, { stream: true });
+          if (reply.trim()) show(reply);
+        }
+      }
     } catch {}
-    setMsgs([...next, { role: "assistant", content: reply, question: content }]);
+    show(reply.trim() || chatText[cur.lang].error);
     setBusy(false);
   }
 
@@ -69,7 +82,7 @@ export default function Chat() {
               {m.question && <> <EmailButton className="emlink" subject="Question from website chat" lines={["I have a question:", m.question, "", "Please reply by email or call me back."]}>{t.email}</EmailButton></>}
             </div>
           ))}
-          {busy && <div className="m bot typing" aria-label={t.thinking}><i /><i /><i /></div>}
+          {busy && msgs[msgs.length - 1]?.role === "user" && <div className="m bot typing" aria-label={t.thinking}><i /><i /><i /></div>}
           {needCheck && (
             <div className="m bot cap-m">
               <Captcha compact onPass={() => { setNeedCheck(false); const q = pending.current; pending.current = null; if (q) setTimeout(() => send(q), 0); }} />
