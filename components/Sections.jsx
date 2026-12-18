@@ -41,7 +41,7 @@ const WaIcon = () => (
 
 // Pulls the "From ₹…" price out of a product summary so it can be shown as a badge
 // Badge for products whose summary has no "From ₹…" price
-const badges = { tallydrive: "Free with active TSS", server: "For 10+ users" };
+const badges = { tallydrive: "Free with active TSS", server: "For 10+ users", "tally-2fa": "30 days free trial" };
 const fromPrice = (text) => text.match(/From (₹[\d,]+(?:\/\w+| per user per month)?)/)?.[1];
 
 export function Products() {
