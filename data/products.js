@@ -157,9 +157,9 @@ export const products = [
         ["You stay in control", "Review, edit and accept drafts. Nothing posts to your books automatically."],
       ] },
       { type: "checks", heading: "What you need", items: ["A valid TallyPrime licence (India)", "An active Tally Software Services (TSS) subscription", "TallyPrime Release 7.1 or later (not Educational Mode)"] },
-      { type: "pricing", heading: "Limited-period offer: flat 50% off", note: "Prices exclude 18% GST. Offer for a limited period. T&C apply.", groups: [{ tiers: [
-        { name: "Regular Pack", was: "1,000", price: "500", unit: "/year +18% GST", features: ["500 pages", "Valid for 1 year", "Just ₹1 per page"], button: "Grab the offer" },
-        { name: "Unlimited Pack", was: "19,998", price: "9,999", unit: "/year +18% GST", features: ["Unlimited pages", "Valid for 1 year", "No limits, no top-ups"], button: "Grab the offer", hot: true },
+      { type: "pricing", heading: "Limited-period offer: flat 50% off", note: "Prices exclude GST. Offer for a limited period. T&C apply.", groups: [{ tiers: [
+        { name: "Regular Pack", was: "1,000", price: "500", unit: "+ GST", features: ["500 pages", "Valid for 1 year", "Just ₹1 per page"], button: "Grab the offer" },
+        { name: "Unlimited Pack", was: "19,998", price: "9,999", unit: "+ GST", features: ["Unlimited pages", "Valid for 1 year", "No limits, no top-ups"], button: "Grab the offer", hot: true },
       ] }] },
       { type: "faqs", heading: "FAQs", items: [
         ["What is Docs by Ira?", "Tally’s AI feature in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for review."],
