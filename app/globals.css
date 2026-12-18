@@ -499,3 +499,6 @@ header { transition: box-shadow .25s; }
 
 /* Struck-through original price on offer tiers (tier.was in data/products.js) */
 .pc .was { text-decoration: line-through; opacity: .6; font-size: .95rem; margin-bottom: -4px; }
+
+/* Keep line breaks in chat answers, so numbered steps show one per line */
+#log .m.bot { white-space: pre-line; }
