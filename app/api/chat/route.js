@@ -33,24 +33,66 @@ export async function POST(req) {
   const key = process.env.GEMINI_API_KEY;
 
   if (key && clean.length) {
-    try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
-        method: "POST",
-        headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemFor(lang) }] },
-          contents: clean,
-          generationConfig: { maxOutputTokens: 1000 },
-        }),
-      });
-      const j = await r.json();
-      if (!r.ok) console.error("Gemini error:", r.status, j.error?.message);
-      const reply = j.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("").trim();
-      if (reply) return Response.json({ reply });
-    } catch (e) {
-      console.error("Gemini request failed:", e.message);
-    }
+    const stream = await geminiStream(key, systemFor(lang), clean, () => answerFor(last, lang));
+    if (stream) return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
   }
-  // No key, or Gemini failed: built-in answers in the chosen language
+  // No key, or Gemini could not start: built-in answers in the chosen language
   return Response.json({ reply: answerFor(last, lang) });
+}
+
+// Speed: "thinking" makes Gemini take several seconds before it writes anything, and short
+// answers about Tally don't need it. Newer models take thinkingLevel, older (2.5) ones take
+// thinkingBudget, so we try each and remember which one this model accepts.
+const THINKING = [{ thinkingLevel: "minimal" }, { thinkingBudget: 0 }, null];
+let thinkingIdx = 0;
+
+async function startGemini(key, system, contents) {
+  for (let i = thinkingIdx; i < THINKING.length; i++) {
+    const generationConfig = { maxOutputTokens: 800, ...(THINKING[i] && { thinkingConfig: THINKING[i] }) };
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent?alt=sse`, {
+      method: "POST",
+      headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, generationConfig }),
+    });
+    if (r.ok) { thinkingIdx = i; return r; }
+    const err = await r.text().catch(() => "");
+    if (r.status === 400 && /think/i.test(err) && i < THINKING.length - 1) continue; // this model wants another setting
+    console.error("Gemini error:", r.status, err.slice(0, 300));
+    return null;
+  }
+  return null;
+}
+
+// Streams the answer to the browser as plain text, word by word, as Gemini writes it.
+// Returns null if Gemini could not start, so the caller can use the built-in answers.
+async function geminiStream(key, system, contents, fallback) {
+  let r;
+  try { r = await startGemini(key, system, contents); } catch (e) { console.error("Gemini request failed:", e.message); }
+  if (!r?.body) return null;
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  const enc = new TextEncoder();
+  return new ReadableStream({
+    async start(ctl) {
+      let buf = "", sent = false;
+      try {
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          let i;
+          while ((i = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+            if (!line.startsWith("data:")) continue;
+            let j; try { j = JSON.parse(line.slice(5)); } catch { continue; }
+            const text = j.candidates?.[0]?.content?.parts?.filter((p) => !p.thought).map((p) => p.text || "").join("") || "";
+            if (text) { ctl.enqueue(enc.encode(sent ? text : text.trimStart())); sent = true; }
+          }
+        }
+      } catch (e) { console.error("Gemini stream failed:", e.message); }
+      if (!sent) ctl.enqueue(enc.encode(fallback())); // nothing came back: use the built-in answer
+      ctl.close();
+    },
+    cancel() { reader.cancel().catch(() => {}); },
+  });
 }
