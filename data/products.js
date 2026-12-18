@@ -144,7 +144,7 @@ export const products = [
   {
     slug: "docs-by-ira",
     title: "Docs by Ira (TallyIra)",
-    summary: "AI in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for you to review. Offer: from ₹500/year",
+    summary: "AI in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for you to review. From ₹500/year",
     sections: [
       { type: "text", lead: true, text: "Docs by Ira is Tally’s AI assistant built into TallyPrime. Upload purchase invoices, bills and PDF bank statements, and Ira reads them and prepares draft vouchers for you." },
       { type: "text", text: "Nothing is posted without you. Every voucher stays a draft until you review and accept it, so you save hours of manual typing while keeping full control of your books." },
