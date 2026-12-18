@@ -141,6 +141,33 @@ export const products = [
       ] },
     ],
   },
+  {
+    slug: "docs-by-ira",
+    title: "Docs by Ira (TallyIra)",
+    summary: "AI in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for you to review. Needs active TSS and TallyPrime 7.1+.",
+    sections: [
+      { type: "text", lead: true, text: "Docs by Ira is Tally’s AI assistant built into TallyPrime. Upload purchase invoices, bills and PDF bank statements, and Ira reads them and prepares draft vouchers for you." },
+      { type: "text", text: "Nothing is posted without you. Every voucher stays a draft until you review and accept it, so you save hours of manual typing while keeping full control of your books." },
+      { type: "features", items: [
+        ["Invoices to vouchers", "Reads invoices and bills and turns them into draft accounting vouchers."],
+        ["Bank statements", "Processes PDF bank statements into entries ready for review."],
+        ["Smart master mapping", "Searches your existing ledgers and stock items and maps extracted details to the right master."],
+        ["Duplicate detection", "Flags documents that may already be recorded, so nothing is booked twice."],
+        ["Exception highlighting", "Highlights values that need your attention before you accept a voucher."],
+        ["You stay in control", "Review, edit and accept drafts. Nothing posts to your books automatically."],
+      ] },
+      { type: "checks", heading: "What you need", items: ["A valid TallyPrime licence (India)", "An active Tally Software Services (TSS) subscription", "TallyPrime Release 7.1 or later (not Educational Mode)"] },
+      { type: "text", heading: "Pricing", text: "Docs by Ira is priced on pages processed. Message us for the current page packs and offers, and help with upgrading to TallyPrime 7.1." },
+      { type: "cta", label: "Get price on WhatsApp", message: "I want pricing for Docs by Ira (TallyIra)" },
+      { type: "faqs", heading: "FAQs", items: [
+        ["What is Docs by Ira?", "Tally’s AI feature in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for review."],
+        ["Does it post entries on its own?", "No. Every voucher is a draft until you review and accept it."],
+        ["Do I need TSS?", "Yes. An active TSS subscription and TallyPrime Release 7.1 or later are required."],
+        ["Can it read handwritten or Excel files?", "It is designed for typed invoices, bills and PDF bank statements. Ask us about your document types before you buy."],
+        ["Can you help me set it up?", "Yes. We upgrade your TallyPrime, renew TSS if needed, and train your team to use Docs by Ira."],
+      ] },
+    ],
+  },
 ];
 
 export const addons = [
