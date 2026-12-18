@@ -16,6 +16,7 @@ function Tier({ tier, page }) {
   return (
     <div className={"pc" + (tier.hot ? " hot" : "")}>
       <h3>{tier.name}</h3>
+      {tier.was && <div className="was">{currency}{tier.was}</div>}
       <div className="n">{currency}{tier.price}<small> {tier.unit}</small></div>
       <ul>{tier.features.map((f) => <li key={f}>{f}</li>)}</ul>
       <EmailButton className="btn or" subject={subject} lines={lines}>{tier.button}</EmailButton>

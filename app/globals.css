@@ -496,3 +496,6 @@ header { transition: box-shadow .25s; }
 }
 @media (prefers-reduced-motion: reduce) { .pcard .cta:after { display: none; } }
 @media (hover: none) { .card:hover .cta svg:last-child { transform: none; } }
+
+/* Struck-through original price on offer tiers (tier.was in data/products.js) */
+.pc .was { text-decoration: line-through; opacity: .6; font-size: .95rem; margin-bottom: -4px; }

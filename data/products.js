@@ -141,6 +141,36 @@ export const products = [
       ] },
     ],
   },
+  {
+    slug: "docs-by-ira",
+    title: "Docs by Ira (TallyIra)",
+    summary: "AI in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for you to review. From ₹500/year",
+    sections: [
+      { type: "text", lead: true, text: "Docs by Ira is Tally’s AI assistant built into TallyPrime. Upload purchase invoices, bills and PDF bank statements, and Ira reads them and prepares draft vouchers for you." },
+      { type: "text", text: "Nothing is posted without you. Every voucher stays a draft until you review and accept it, so you save hours of manual typing while keeping full control of your books." },
+      { type: "features", items: [
+        ["Invoices to vouchers", "Reads invoices and bills and turns them into draft accounting vouchers."],
+        ["Bank statements", "Processes PDF bank statements into entries ready for review."],
+        ["Smart master mapping", "Searches your existing ledgers and stock items and maps extracted details to the right master."],
+        ["Duplicate detection", "Flags documents that may already be recorded, so nothing is booked twice."],
+        ["Exception highlighting", "Highlights values that need your attention before you accept a voucher."],
+        ["You stay in control", "Review, edit and accept drafts. Nothing posts to your books automatically."],
+      ] },
+      { type: "checks", heading: "What you need", items: ["A valid TallyPrime licence (India)", "An active Tally Software Services (TSS) subscription", "TallyPrime Release 7.1 or later (not Educational Mode)"] },
+      { type: "pricing", heading: "Limited-period offer: flat 50% off", note: "Prices exclude GST. Offer for a limited period. T&C apply.", groups: [{ tiers: [
+        { name: "Regular Pack", was: "1,000", price: "500", unit: "+ GST", features: ["500 pages", "Valid for 1 year", "Just ₹1 per page"], button: "Grab the offer" },
+        { name: "Unlimited Pack", was: "19,998", price: "9,999", unit: "+ GST", features: ["Unlimited pages", "Valid for 1 year", "No limits, no top-ups"], button: "Grab the offer", hot: true },
+      ] }] },
+      { type: "faqs", heading: "FAQs", items: [
+        ["What is Docs by Ira?", "Tally’s AI feature in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for review."],
+        ["Does it post entries on its own?", "No. Every voucher is a draft until you review and accept it."],
+        ["How much does it cost?", "Limited-period offer: Regular Pack ₹500 + GST for 500 pages for 1 year, or Unlimited Pack ₹9,999 + GST for unlimited pages for 1 year."],
+        ["Do I need TSS?", "Yes. An active TSS subscription and TallyPrime Release 7.1 or later are required."],
+        ["Can it read handwritten or Excel files?", "It is designed for typed invoices, bills and PDF bank statements. Ask us about your document types before you buy."],
+        ["Can you help me set it up?", "Yes. We upgrade your TallyPrime, renew TSS if needed, and train your team to use Docs by Ira."],
+      ] },
+    ],
+  },
 ];
 
 export const addons = [

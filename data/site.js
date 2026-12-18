@@ -46,6 +46,7 @@ export const serviceNotes = {
   "TallyPrime with WhatsApp": "WhatsApp Business number and expected monthly message volume: [ ]",
   "TallyPrime Server": "Number of users, number of locations, and whether you have a Gold licence: [ ]",
   "TallyDrive": "Storage required and current TSS status: [ ]",
+  "Docs by Ira (TallyIra)": "TallyPrime release, TSS status and approximate invoices/statements per month: [ ]",
   "Customisation": "Please describe the report, invoice or workflow you need: [ ]",
   "Product Renewal": "Product name, serial number and expiry date: [ ]",
 };
@@ -56,6 +57,7 @@ export const pageNotes = {
   whatsapp: "WhatsApp Business number and expected monthly message volume: [ ]",
   server: "Number of users, locations and Gold licence status: [ ]",
   tallydrive: "Current TSS status and storage required: [ ]",
+  "docs-by-ira": "TallyPrime release, TSS status and approximate invoices/statements per month: [ ]",
   transport: "Brief description of your transport business: [ ]",
   society: "Number of flats / members in the society: [ ]",
 };
@@ -115,5 +117,5 @@ export const testimonials = [
 ];
 
 // Options in the home-page quote form
-export const quoteServices = ["Tally Software Licence", "TallyPrime Cloud Access", "Tally Software Services (TSS)", "TallyPrime with WhatsApp", "TallyPrime Server", "TallyDrive", "Customisation", "Product Renewal"];
+export const quoteServices = ["Tally Software Licence", "TallyPrime Cloud Access", "Tally Software Services (TSS)", "TallyPrime with WhatsApp", "TallyPrime Server", "TallyDrive", "Docs by Ira (TallyIra)", "Customisation", "Product Renewal"];
 export const quoteSizes = ["1 user", "2–5 users", "6–20 users", "20+ users"];
