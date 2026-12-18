@@ -32,12 +32,15 @@ export async function POST(req) {
   const last = clean.filter((m) => m.role === "user").pop()?.parts[0].text ?? "";
   const key = process.env.GEMINI_API_KEY;
 
+  // X-Planet-AI says which path answered (e.g. "no-key", "gemini-403-PERMISSION_DENIED"), to diagnose
+  // the live site from the browser's Network tab. It never includes the key.
+  const why = { reason: key ? "no-question" : "no-key" };
   if (key && clean.length) {
-    const stream = await geminiStream(key, systemFor(lang), clean, () => answerFor(last, lang));
-    if (stream) return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no" } });
+    const stream = await geminiStream(key, systemFor(lang), clean, () => answerFor(last, lang), why);
+    if (stream) return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Accel-Buffering": "no", "X-Planet-AI": "gemini" } });
   }
   // No key, or Gemini could not start: built-in answers in the chosen language
-  return Response.json({ reply: answerFor(last, lang) });
+  return Response.json({ reply: answerFor(last, lang) }, { headers: { "X-Planet-AI": why.reason } });
 }
 
 // Speed: "thinking" makes Gemini take several seconds before it writes anything, and short
@@ -46,7 +49,7 @@ export async function POST(req) {
 const THINKING = [{ thinkingLevel: "minimal" }, { thinkingBudget: 0 }, null];
 let thinkingIdx = 0;
 
-async function startGemini(key, system, contents) {
+async function startGemini(key, system, contents, why) {
   for (let i = thinkingIdx; i < THINKING.length; i++) {
     const generationConfig = { maxOutputTokens: 800, ...(THINKING[i] && { thinkingConfig: THINKING[i] }) };
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent?alt=sse`, {
@@ -58,6 +61,8 @@ async function startGemini(key, system, contents) {
     const err = await r.text().catch(() => "");
     if (r.status === 400 && /think/i.test(err) && i < THINKING.length - 1) continue; // this model wants another setting
     console.error("Gemini error:", r.status, err.slice(0, 300));
+    let code = ""; try { const e = JSON.parse(err).error; code = e?.details?.find((d) => d.reason)?.reason || e?.status || ""; } catch {}
+    why.reason = `gemini-${r.status}${code ? "-" + code.replace(/[^A-Z_]/g, "") : ""}`;
     return null;
   }
   return null;
@@ -65,9 +70,9 @@ async function startGemini(key, system, contents) {
 
 // Streams the answer to the browser as plain text, word by word, as Gemini writes it.
 // Returns null if Gemini could not start, so the caller can use the built-in answers.
-async function geminiStream(key, system, contents, fallback) {
+async function geminiStream(key, system, contents, fallback, why) {
   let r;
-  try { r = await startGemini(key, system, contents); } catch (e) { console.error("Gemini request failed:", e.message); }
+  try { r = await startGemini(key, system, contents, why); } catch (e) { console.error("Gemini request failed:", e.message); why.reason = "gemini-unreachable"; }
   if (!r?.body) return null;
   const reader = r.body.getReader();
   const dec = new TextDecoder();
