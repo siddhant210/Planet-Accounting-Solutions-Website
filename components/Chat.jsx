@@ -4,6 +4,12 @@ import EmailButton from "./EmailButton";
 import Captcha, { getPass, clearPass } from "./Captcha";
 import { languages, chatText } from "@/data/chatText";
 
+// Gemini sometimes still writes Markdown: show it as plain text (no **bold**, # headings or "* " bullets)
+const plain = (t) => t
+  .replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1")
+  .replace(/^#{1,6}\s+/gm, "").replace(/^(\s*)[*-]\s+/gm, "$1• ")
+  .replace(/`([^`]+)`/g, "$1").replace(/\*\*/g, "");
+
 export default function Chat() {
   const [lang, setLang] = useState("en");
   const [msgs, setMsgs] = useState([]); // the greeting is shown separately, so it follows the language
@@ -78,7 +84,7 @@ export default function Chat() {
           <div className="m bot">{t.hello}</div>
           {msgs.map((m, i) => (
             <div key={i} className={"m " + (m.role === "user" ? "me" : "bot")}>
-              {m.content}
+              {m.role === "user" ? m.content : plain(m.content)}
               {m.question && <> <EmailButton className="emlink" subject="Question from website chat" lines={["I have a question:", m.question, "", "Please reply by email or call me back."]}>{t.email}</EmailButton></>}
             </div>
           ))}
