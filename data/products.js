@@ -171,6 +171,41 @@ export const products = [
       ] },
     ],
   },
+  {
+    slug: "tally-2fa",
+    title: "Two-factor Authentication (2FA) in TallyPrime",
+    summary: "No code, no company. A one-time code from the owner is needed every time anyone opens a company in TallyPrime. 30 days free trial.",
+    sections: [
+      { type: "text", lead: true, text: "No code. No company. Every time anyone opens a company in TallyPrime, a one-time code from the owner is required. A password alone is no longer enough." },
+      { type: "features", heading: "How it works", items: [
+        ["1. Staff opens a company", "Username and password, as usual."],
+        ["2. Tally asks for a code", "From the owner’s authenticator app or email."],
+        ["3. Opens and is recorded", "Who, which company, and when."],
+      ] },
+      { type: "features", heading: "Everything included", items: [
+        ["OTP on every company open", "No code, no access. Even with the right password."],
+        ["Authenticator app or email", "Google / Microsoft Authenticator, or a code by email. Either works."],
+        ["Control per user", "Choose who needs a code, and who approves each user."],
+        ["Owner login report", "Which user opened which company, how many times, with date and time. Excel download."],
+        ["Instant email alerts", "On wrong attempts and on any change to OTP settings."],
+        ["Locks after 3 wrong codes", "Tally closes itself and the owner is warned at once."],
+        ["Works when internet is down", "An 8-digit emergency code keeps work moving."],
+        ["Users can’t disable it", "Installed on your Tally account, not just the PC."],
+        ["No change to your data", "Vouchers and ledgers never leave your Tally."],
+        ["Hosted and supported by us", "Secure server, setup, training and updates included."],
+      ] },
+      { type: "checks", heading: "Works with", items: ["TallyPrime Silver and Gold"] },
+      { type: "text", heading: "30 days FREE", text: "Full trial, set up by our team. Annual plans for every team size. Contact us for pricing or to book a free demo." },
+      { type: "cta", label: "Book a free demo", message: "I want a free demo and pricing for 2FA in TallyPrime" },
+      { type: "faqs", heading: "FAQs", items: [
+        ["How much does it cost?", "Annual plans depend on your team size. Contact us for a quote. Every plan starts with a 30-day free trial."],
+        ["Can my staff turn it off?", "No. It is installed on your Tally account, not just the PC, so users can’t disable it."],
+        ["What if the internet is down?", "An 8-digit emergency code keeps work moving."],
+        ["Does it touch my data?", "No. Vouchers and ledgers never leave your Tally."],
+        ["Who sets it up?", "Our team sets it up, trains your users and keeps it updated."],
+      ] },
+    ],
+  },
 ];
 
 export const addons = [
