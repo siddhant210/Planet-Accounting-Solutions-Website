@@ -6,7 +6,6 @@ export default function Hero() {
   return (
     <div className="hero"><div className="ring"></div><div className="w">
       <div>
-        <p className="hey">{hero.eyebrow}</p>
         <h1>{hero.title} <em>{hero.highlight}</em>.</h1>
         <p>{hero.text}</p>
         <Link className="btn" href="/#quote">Get a free quote</Link> <Link className="btn g" href="/#products">View products &amp; prices</Link>
