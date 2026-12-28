@@ -62,5 +62,12 @@ export default {
       { source: "/fonts/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
-  async redirects() { return Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true })); },
+  async redirects() {
+    return [
+      // One address for search engines: www goes to the address without www.
+      // Never also redirect the other way in the hosting panel, or visitors will go round in a loop.
+      { source: "/:path*", has: [{ type: "host", value: "www.planetsol.co.in" }], destination: "https://planetsol.co.in/:path*", permanent: true },
+      ...Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
+  },
 };

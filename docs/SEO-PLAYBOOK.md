@@ -28,8 +28,8 @@ No one can guarantee a Google position. New pages usually take weeks to be index
 In this order. The first five matter more than any further page.
 
 1. **Deploy** this version and open `https://planetsol.co.in/sitemap.xml`. It should list 43 pages.
-2. **Test an old address**: open `https://planetsol.co.in/Products.html`. It must land on `/products`. Google still lists the old `.html` pages.
-3. **Choose one address, with or without www.** Open `https://www.planetsol.co.in`. It must redirect to `https://planetsol.co.in`. If both open without redirecting, set the redirect in your hosting panel (Vercel: Project > Settings > Domains). Google currently lists both.
+2. **Test an old address**: open `https://planetsol.co.in/Products.html`. It must land on `/products`. Google still lists the old `.html` pages, and on 28 December 2026 they returned "not found".
+3. **Check the www redirect straight after deploying.** Until this version, `www.planetsol.co.in` and `planetsol.co.in` both showed the full site, so Google saw two copies. The code now sends www to the address without www. Open both. If either shows "too many redirects", your hosting panel is redirecting the opposite way: remove that rule there, or remove the www rule in `next.config.mjs`.
 4. **Set up Search Console** and submit the sitemap (section 3).
 5. **Complete the Google Business Profile** (section 5).
 6. **Replace the draft legal pages.** `/terms`, `/refund` and `/privacy` tell visitors "Draft text for your review". This hurts trust. Have them checked, then remove `draft` in `data/products.js`. The privacy policy should mention analytics if you turn it on.
