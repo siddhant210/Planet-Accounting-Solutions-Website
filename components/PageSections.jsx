@@ -1,7 +1,8 @@
-// Renders the "sections" of a product, add-on or legal page defined in data/products.js.
+// Renders the "sections" of a page or blog article defined in the data folder.
 // Every price / enquiry button opens an email draft to company.email.
 import { pageNotes } from "@/data/site";
 import EmailButton from "./EmailButton";
+import Rich from "./Rich";
 
 function Tier({ tier, page }) {
   const currency = tier.currency ?? "₹";
@@ -27,11 +28,18 @@ function Tier({ tier, page }) {
 function Section({ s, page }) {
   const head = s.heading && <h2>{s.heading}</h2>;
   switch (s.type) {
-    case "text": return <>{head}<p className={s.lead ? "lead" : undefined}>{s.text}</p></>;
-    case "note": return <div className="note">{s.text}</div>;
-    case "checks": return <>{head}<ul className="ck">{s.items.map((i) => <li key={i}>{i}</li>)}</ul></>;
-    case "features": return <>{head}<div className="fl">{s.items.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}</div></>;
-    case "faqs": return <>{head}{s.items.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</>;
+    case "text": return <>{head}<p className={s.lead ? "lead" : undefined}><Rich text={s.text} /></p></>;
+    case "note": return <div className="note"><Rich text={s.text} /></div>;
+    case "steps": return <>{head}<ol className="st">{s.items.map(([t, d]) => <li key={t}><b>{t}</b><span><Rich text={d} /></span></li>)}</ol></>;
+    case "table": return (
+      <>{head}<div className="tbl" tabIndex={0} role="region" aria-label={s.heading || page.title}><table>
+        <thead><tr>{s.columns.map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
+        <tbody>{s.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => i === 0 ? <th key={i} scope="row"><Rich text={c} /></th> : <td key={i}><Rich text={c} /></td>)}</tr>)}</tbody>
+      </table></div></>
+    );
+    case "checks": return <>{head}<ul className="ck">{s.items.map((i) => <li key={i}><Rich text={i} /></li>)}</ul></>;
+    case "features": return <>{head}<div className="fl">{s.items.map(([t, d]) => <div key={t}><b>{t}</b><span><Rich text={d} /></span></div>)}</div></>;
+    case "faqs": return <>{head}{s.items.map(([q, a]) => <details key={q}><summary>{q}</summary><p><Rich text={a} /></p></details>)}</>;
     case "cta": return (
       <p><EmailButton className="btn or" subject={`Enquiry – ${page.title}`} lines={[s.message + ".", pageNotes[page.slug] || "", "", "Please share the details and pricing."]}>{s.label}</EmailButton></p>
     );

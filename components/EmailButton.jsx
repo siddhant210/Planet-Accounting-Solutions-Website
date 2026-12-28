@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { company, mailLink, gmailLink, outlookLink, draftText } from "@/data/site";
 import Captcha, { getPass } from "./Captcha";
+import { track } from "@/lib/track";
 
 export default function EmailButton({ subject, lines, className, children }) {
   const [open, setOpen] = useState(false);
@@ -22,13 +23,16 @@ export default function EmailButton({ subject, lines, className, children }) {
   useEffect(() => { if (open && verified) first.current?.focus(); }, [open, verified]);
 
   const copy = async () => {
-    try { await navigator.clipboard.writeText(draftText(subject, lines)); setCopied(true); setTimeout(() => setCopied(false), 2200); } catch {}
+    try { await navigator.clipboard.writeText(draftText(subject, lines)); setCopied(true); sent("copy"); setTimeout(() => setCopied(false), 2200); } catch {}
   };
   const close = () => setOpen(false);
+  // Analytics: "enquiry_start" = box opened, "generate_lead" = visitor chose how to send the email
+  const sent = (method) => track("generate_lead", { method, topic: subject });
+  const start = () => { setOpen(true); track("enquiry_start", { topic: subject }); };
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>{children}</button>
+      <button type="button" className={className} onClick={start}>{children}</button>
       {open && (
         <div className="em-back" onClick={close}>
           <div className="em-box" role="dialog" aria-modal="true" aria-label="Choose how to send your email" onClick={(e) => e.stopPropagation()}>
@@ -36,13 +40,13 @@ export default function EmailButton({ subject, lines, className, children }) {
             <h3>Send your request by email</h3>
             <p className="em-sub">To <b>{company.email}</b><br />Subject: {subject}</p>
             {!verified ? <Captcha onPass={() => setVerified(true)} /> : <>
-            <a ref={first} className="em-opt" target="_blank" rel="noopener" href={gmailLink(subject, lines)} onClick={close}>
+            <a ref={first} className="em-opt" target="_blank" rel="noopener" href={gmailLink(subject, lines)} onClick={() => { sent("gmail"); close(); }}>
               <i style={{ background: "#d9503f" }}>G</i><span>Gmail<small>Opens Gmail in a new tab</small></span>
             </a>
-            <a className="em-opt" target="_blank" rel="noopener" href={outlookLink(subject, lines)} onClick={close}>
+            <a className="em-opt" target="_blank" rel="noopener" href={outlookLink(subject, lines)} onClick={() => { sent("outlook"); close(); }}>
               <i style={{ background: "#0f6cbd" }}>O</i><span>Outlook<small>Outlook.com or Microsoft 365 on the web</small></span>
             </a>
-            <a className="em-opt" href={mailLink(subject, lines)} onClick={close}>
+            <a className="em-opt" href={mailLink(subject, lines)} onClick={() => { sent("mail_app"); close(); }}>
               <i style={{ background: "#3c8479" }}>✉</i><span>Default mail app<small>Outlook desktop, Apple Mail, phone mail app</small></span>
             </a>
             <button type="button" className="em-opt" onClick={copy}>

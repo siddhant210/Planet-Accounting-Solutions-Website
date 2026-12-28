@@ -1,21 +1,21 @@
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { SITE_URL, businessJsonLd } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import Analytics from "@/components/Analytics";
+import { SITE_URL, businessNode, websiteNode } from "@/lib/seo";
 
-const title = "Planet Accounting Solutions | Tally Partner, Navi Mumbai";
-const description = "5 Star authorised Tally Partner in Navi Mumbai: TallyPrime licences, Cloud Access, TSS, WhatsApp integration, TallyDrive, training, customisation and API integration.";
-
+// Each page sets its own title, description, canonical address and share card with pageMeta() in lib/seo.js.
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: title, template: "%s | Planet Accounting Solutions" },
-  description,
-  keywords: ["Tally partner Navi Mumbai", "TallyPrime", "Tally on cloud", "Tally TSS renewal", "Tally customisation", "Tally training", "Tally AMC", "Airoli"],
+  title: { default: "Planet Accounting Solutions | Tally Partner, Navi Mumbai", template: "%s | Planet Accounting Solutions" },
   applicationName: "Planet Accounting Solutions",
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", siteName: "Planet Accounting Solutions", locale: "en_IN", url: "/", title, description, images: [{ url: "/logo.png", width: 150, height: 150, alt: "Planet Accounting Solutions logo" }] },
-  twitter: { card: "summary", title, description, images: ["/logo.png"] },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+  // Codes from Google Search Console and Bing Webmaster Tools (see .env.example)
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport = {
@@ -26,19 +26,18 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         {/* Applies the saved theme before the page paints, so there is no flash */}
         <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}})();` }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }} />
+        <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <JsonLd graph={[businessNode, websiteNode]} />
       </head>
       <body>
         <Header />
         {children}
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
