@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { company, stats, about, services, alsoProvide, testimonials, waLink, serviceMessage, homeFaqs } from "@/data/site";
 import { products, addons } from "@/data/products";
-import { locationPages } from "@/data/locations";
 import Rich from "./Rich";
 
 export function Stats() {
@@ -108,18 +107,6 @@ export function Addons() {
       <div className="eb">Ready add-ons</div><h2>Fast-moving add-ons for TallyPrime</h2>
       <div className="grid">{addons.map((a) => (
         <Link className="card pcard" key={a.slug} href={`/${a.slug}`}><h3>{a.title}</h3><p>{a.summary}</p><span className="cta ghost">View details <Arrow /></span></Link>
-      ))}</div>
-    </div></section>
-  );
-}
-
-export function Areas() {
-  return (
-    <section id="areas" className="alt"><div className="w">
-      <div className="eb">Areas we serve</div><h2>Tally partner for Mumbai, Navi Mumbai and beyond</h2>
-      <p className="sub">Our office is in Airoli. We visit clients in and around Mumbai and work online with businesses everywhere else.</p>
-      <div className="grid">{locationPages.map((p) => (
-        <Link className="card pcard" key={p.slug} href={`/${p.slug}`}><h3>Tally partner in {p.nav}</h3><p>{p.summary}</p><span className="cta ghost">How we work here <Arrow /></span></Link>
       ))}</div>
     </div></section>
   );
