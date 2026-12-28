@@ -90,7 +90,7 @@ export const nav = [
 export const hero = {
   title: "Tally solutions that keep your business",
   highlight: "in orbit",
-  text: "Licences, TallyPrime Cloud, TSS, WhatsApp integration, training, customisation and API integration, delivered by a certified team with over 15 years of experience.",
+  text: "Planet Accounting Solutions is a 5 Star Tally partner in Airoli. We supply TallyPrime licences, cloud and TSS, and handle implementation, customisation, integration, training and support, with over 15 years of experience.",
   // Questions shown as buttons in the hero AI card
   questions: ["Which service do I need?", "What does TSS include?", "How much is Tally Cloud?", "Tell me about TallyDrive"],
 };
@@ -140,6 +140,7 @@ export const quoteSizes = ["1 user", "2–5 users", "6–20 users", "20+ users"]
 // Questions on the home page. Also sent to search engines as structured data, so keep answers short and true.
 export const homeFaqs = [
   ["What does Planet Accounting Solutions do?", "We are a 5 Star Tally partner in Airoli, Navi Mumbai. We sell and renew TallyPrime licences and TSS, and provide implementation, customisation, integration, cloud, training, AMC and support."],
+  ["Which areas do you serve?", "We visit businesses in [Navi Mumbai](/tally-partner-navi-mumbai), [Mumbai](/tally-partner-mumbai) and [Thane](/tally-partner-thane), and work remotely across [Maharashtra](/tally-partner-maharashtra) and the rest of [India](/tally-partner-india)."],
   ["Are you an authorised Tally partner?", "Yes. You can check our listing in the partner directory on tallysolutions.com, at the same Airoli address shown on this website."],
   ["How much does TallyPrime cost?", "TSS renewal starts at ₹4,500 a year and TallyPrime Cloud Access at ₹450 per user per month, plus GST. For licence prices, see our [TallyPrime price guide](/blog/tallyprime-price-guide) or ask for a quote."],
   ["Can you support us if we bought Tally from someone else?", "Yes. Share your serial number and the problem, and we will tell you how we can help. See [Tally support](/tally-support) and [Tally AMC](/tally-amc)."],
