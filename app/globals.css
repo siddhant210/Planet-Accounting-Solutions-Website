@@ -1,3 +1,7 @@
+/* Manrope, stored in public/fonts so no request goes to Google and text shows sooner */
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/manrope-extra.woff2") format("woff2");unicode-range:U+2D8-2D9, U+2DB, U+2011, U+201F, U+2021, U+2030, U+2060, U+2070, U+2074-2079, U+2080-2089, U+2190, U+2192, U+21B5, U+2202, U+2205, U+220F, U+2211, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+25CA, U+E001-E003, U+E007-E009, U+FB01-FB02}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/manrope-latin-ext.woff2") format("woff2");unicode-range:U+D, U+20, U+A0, U+100-113, U+116-12B, U+12E-130, U+134-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-17E, U+192, U+1A0-1A1, U+1AF-1B0, U+218-21B, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A3, U+20A9-20AB, U+20AE, U+20B1, U+20B4, U+20B9-20BA, U+20BD, U+20BF}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/manrope-latin.woff2") format("woff2");unicode-range:U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215}
 /* ===== Planet Accounting Solutions: all site styling (glassmorphism edition) =====
    CHANGE COLORS HERE: the three variable blocks right below (light, dark-by-device, dark-by-button).
    --g1 / --g2 / --g3  = the three brand glow colors (violet, cyan, pink). Used in buttons, gradients, borders.
@@ -502,3 +506,57 @@ header { transition: box-shadow .25s; }
 
 /* Keep line breaks in chat answers, so numbered steps show one per line */
 #log .m.bot { white-space: pre-line; }
+
+/* =========================================================
+   SEO PAGES: breadcrumbs, contact buttons, steps, tables,
+   related links, blog, map, call button
+   ========================================================= */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0 0 18px; padding: 0; font-size: 14px; font-weight: 700; }
+.crumbs li { color: var(--mu); }
+.crumbs li + li:before { content: "›"; margin-right: 8px; color: var(--mu); }
+.crumbs a { color: var(--pr); }
+.crumbs a:hover, .tl:hover { text-decoration-thickness: 2px; }
+.tl { color: var(--pr); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.blk { display: block; padding: 5px 0; }
+.card h3 a:hover { color: var(--pr); }
+.hero .hey { margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .02em; color: #b9dccf; }
+.hero h1 { font-size: clamp(33px, 4.5vw, 54px); }
+
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+.btn.wab { background: #1a7a4c; box-shadow: 0 6px 17px rgba(26, 122, 76, .2); }
+
+.st { list-style: none; counter-reset: st; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+.st li { counter-increment: st; position: relative; padding: 2px 0 2px 48px; }
+.st li:before { content: counter(st); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: 14px; color: #fff; background: linear-gradient(135deg, #287a73, #477f8b); }
+.st b { display: block; color: var(--tx); }
+
+.tbl { overflow-x: auto; margin: 18px 0; border: 1px solid var(--gb); border-radius: 16px; background: var(--glass); }
+.tbl table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.tbl th, .tbl td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); color: var(--mu); }
+.tbl tr:first-child > * { border-top: 0; }
+.tbl tbody tr:first-child > * { border-top: 1px solid var(--line); }
+.tbl tbody:first-child tr:first-child > * { border-top: 0; }
+.tbl th { color: var(--tx); font-weight: 700; }
+.tbl td { min-width: 130px; }
+
+.rl { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.rl a { display: block; height: 100%; padding: 16px 18px; border-radius: 16px; background: var(--glass); border: 1px solid var(--gb); transition: border-color .2s, box-shadow .2s; }
+.rl a:hover { border-color: rgba(57, 139, 126, .55); box-shadow: var(--sh); }
+.rl b { display: block; color: var(--pr); line-height: 1.35; }
+.rl span { font-size: 14px; line-height: 1.5; display: block; margin-top: 4px; }
+
+.pg .fm { margin-top: 18px; }
+.pg .by, .by { font-size: 14px; color: var(--mu); }
+.pg .card .ch3 { font-size: 19px; margin: 0 0 8px; line-height: 1.3; }
+.src { font-size: 14px; }
+.map { width: 100%; height: 340px; border: 1px solid var(--gb); border-radius: 18px; background: var(--wash); }
+.faqw { max-width: 940px; }
+
+/* Phones: round call button above the WhatsApp button */
+.callb { display: none; }
+@media (max-width: 600px) {
+  .callb { position: fixed; right: 14px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 20; width: 54px; height: 54px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #287a73; border: 1px solid rgba(255, 255, 255, .35); box-shadow: 0 8px 24px rgba(20, 60, 60, .28); }
+  .cta-row .btn { flex: 1 1 100%; }
+  .tbl table { font-size: 14px; }
+  .tbl th, .tbl td { padding: 10px 12px; }
+}

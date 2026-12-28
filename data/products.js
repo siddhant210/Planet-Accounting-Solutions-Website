@@ -1,5 +1,6 @@
 // Product, add-on and legal pages. Each page is { slug, title, summary, sections }.
 // Section types: text | checks | features | pricing | faqs | cta   (rendered by components/PageSections.jsx)
+// seoTitle / seoDescription = what Google shows. related = slugs linked at the bottom. quote = service preselected in the form.
 // Prices are shown exactly as written here, so check them before publishing.
 
 const tssFeatures = ["Free upgrades to all major release", "Connected Services for GST, Banking and WhatsApp Business", "Anytime, Anywhere Access to reports and TallyPrime", "Online Data Sync and consolidation"];
@@ -16,7 +17,7 @@ const cloudPacks = [
 
 export const products = [
   {
-    slug: "tss",
+    slug: "tss", seoTitle: "Tally TSS Renewal Price: Silver, Gold, Auditor | Planet", seoDescription: "Renew Tally Software Services: Silver ₹4,500, Gold ₹13,500, Auditor ₹6,750 a year + GST. See what TSS includes and renew with a 5 Star Tally partner.", related: ["tally-amc", "tallydrive", "docs-by-ira", "whatsapp"], quote: "Tally Software Services (TSS)",
     title: "Tally Software Services (TSS)",
     summary: "Subscription for upgrades, connected GST, e-invoicing, e-way bills, remote access, data sync and banking services. From ₹4,500/year.",
     sections: [
@@ -39,7 +40,7 @@ export const products = [
     ],
   },
   {
-    slug: "cloud",
+    slug: "cloud", seoTitle: "TallyPrime Cloud Access: Price & User Packs | Planet", seoDescription: "TallyPrime Cloud Access on Oracle Cloud from ₹450 per user per month + GST. Compare packs for 1 to 16 users, security, backups and common questions.", related: ["tally-on-cloud", "server", "tss"], quote: "TallyPrime Cloud Access",
     title: "TallyPrime Cloud Access",
     summary: "24×7 cloud access on Oracle Cloud Infrastructure with dual-layer security and automatic backups. From ₹450 per user per month.",
     sections: [
@@ -65,7 +66,7 @@ export const products = [
     ],
   },
   {
-    slug: "whatsapp",
+    slug: "whatsapp", seoTitle: "TallyPrime with WhatsApp: Price & Features | Planet", seoDescription: "Send invoices, statements and payment links from TallyPrime on WhatsApp. Subscription ₹1,300 a year + GST. See features, wallet recharges and FAQs.", related: ["tally-automation", "tss", "tally-integration"], quote: "TallyPrime with WhatsApp",
     title: "TallyPrime with WhatsApp",
     summary: "Share invoices, orders and reports from TallyPrime to WhatsApp, with payment links and an inbox. From ₹1,300/year.",
     sections: [
@@ -92,7 +93,7 @@ export const products = [
     ],
   },
   {
-    slug: "server",
+    slug: "server", seoTitle: "TallyPrime Server for 10+ Users: Features & Price | Planet", seoDescription: "TallyPrime Server gives growing teams faster multi-user access, secured data and session monitoring. Check whether it fits your business and ask for a price.", related: ["tallyprime-licence", "tally-on-cloud", "tally-implementation"], quote: "TallyPrime Server",
     title: "TallyPrime Server",
     summary: "Client-server architecture with high concurrency and monitoring for growing medium and large businesses.",
     sections: [
@@ -116,7 +117,7 @@ export const products = [
     ],
   },
   {
-    slug: "tallydrive",
+    slug: "tallydrive", seoTitle: "TallyDrive: Cloud Backup for TallyPrime & Price | Planet", seoDescription: "Automatic cloud backup for TallyPrime. 1 GB free for single-user and 3 GB for multi-user licences with active TSS. More storage from ₹1,200 a year.", related: ["tss", "tally-data-recovery", "tally-on-cloud"], quote: "TallyDrive",
     title: "TallyDrive",
     summary: "Secure cloud backup for TallyPrime with up to 3 GB free with an active TSS.",
     sections: [
@@ -142,7 +143,7 @@ export const products = [
     ],
   },
   {
-    slug: "docs-by-ira",
+    slug: "docs-by-ira", seoTitle: "Docs by Ira: AI Invoice Entry in TallyPrime | Planet", seoDescription: "Docs by Ira reads invoices and PDF bank statements in TallyPrime and prepares draft vouchers for your review. See packs, requirements and offer prices.", related: ["tally-automation", "tss", "tally-training"], quote: "Docs by Ira (TallyIra)",
     title: "Docs by Ira (TallyIra)",
     summary: "AI in TallyPrime that reads invoices and PDF bank statements and creates draft vouchers for you to review. From ₹500/year",
     sections: [
@@ -172,7 +173,7 @@ export const products = [
     ],
   },
   {
-    slug: "tally-2fa",
+    slug: "tally-2fa", seoTitle: "Two-factor Authentication (OTP) for TallyPrime | Planet", seoDescription: "Ask for a one-time code every time a company is opened in TallyPrime. Login report, email alerts and per-user control. 30-day free trial.", related: ["tally-support", "tallydrive", "tally-on-cloud"], quote: "2FA in TallyPrime",
     title: "Two-factor Authentication (2FA) in TallyPrime",
     summary: "No code, no company. A one-time code from the owner is needed every time anyone opens a company in TallyPrime. 30 days free trial.",
     sections: [
@@ -209,10 +210,10 @@ export const products = [
 ];
 
 export const addons = [
-  { slug: "transport", title: "Transport Module", summary: "Manage owned and hired vehicle expenses in TallyPrime, including freight accounting, GST, TDS and transport details.", sections: [
+  { slug: "transport", seoTitle: "Transport Module for TallyPrime | Planet", seoDescription: "Manage owned and hired vehicle expenses in TallyPrime with freight accounting, GST, TDS and transport details. Ask Planet for a demo and a price.", related: ["tally-customization", "tally-partner-thane", "tally-partner-navi-mumbai"], quote: "Customisation", title: "Transport Module", summary: "Manage owned and hired vehicle expenses in TallyPrime, including freight accounting, GST, TDS and transport details.", sections: [
     { type: "text", text: "Manage owned and hired vehicle expenses in TallyPrime, including freight accounting, GST, TDS and transport details for accurate reporting and compliance." },
     { type: "cta", label: "Request this add-on", message: "I want the Transport Module" } ] },
-  { slug: "society", title: "Housing Society Module", summary: "Maintain society accounting with auto bill generation and much more.", sections: [
+  { slug: "society", seoTitle: "Housing Society Accounting Module for Tally | Planet", seoDescription: "Housing society accounting in TallyPrime with automatic maintenance bill generation. Ask Planet Accounting Solutions, Navi Mumbai, for a demo and a price.", related: ["tally-customization", "tally-partner-navi-mumbai", "tally-training"], quote: "Customisation", title: "Housing Society Module", summary: "Maintain society accounting with auto bill generation and much more.", sections: [
     { type: "text", text: "Maintain society accounting with auto bill generation and much more." },
     { type: "cta", label: "Request this add-on", message: "I want the Housing Society Module" } ] },
 ];
@@ -220,14 +221,14 @@ export const addons = [
 // Draft legal text. Replace with your real policies after legal review.
 const draft = { type: "note", text: "Draft text for your review. Please have it checked by your legal advisor before publishing." };
 export const legal = [
-  { slug: "terms", title: "Terms of service", sections: [draft,
+  { slug: "terms", seoTitle: "Terms of Service | Planet Accounting Solutions", seoDescription: "Terms for Tally licences, cloud, AMC, training, customisation and support from Planet Accounting Solutions, Airoli, Navi Mumbai.", title: "Terms of service", sections: [draft,
     { type: "text", heading: "Services", text: "Planet Accounting Solutions provides Tally licences, cloud, AMC, training, customisation and support as agreed in each quotation." },
     { type: "text", heading: "Payments and renewals", text: "Fees, renewal dates and scope are confirmed in writing before work begins." },
     { type: "text", heading: "Support", text: "Support is provided during business hours by phone, online and on-site where contracted." }] },
-  { slug: "refund", title: "Refund policy", sections: [draft,
+  { slug: "refund", seoTitle: "Refund Policy | Planet Accounting Solutions", seoDescription: "How refunds work for Tally licences, training, customisation and cloud services bought from Planet Accounting Solutions.", title: "Refund policy", sections: [draft,
     { type: "text", heading: "Licences", text: "Licences issued by Tally Solutions follow the vendor’s own terms." },
     { type: "text", heading: "Services", text: "Refund eligibility for training, customisation and cloud services depends on work delivered and is agreed in the quotation." }] },
-  { slug: "privacy", title: "Privacy policy", sections: [draft,
+  { slug: "privacy", seoTitle: "Privacy Policy | Planet Accounting Solutions", seoDescription: "What details Planet Accounting Solutions collects when you ask for a quote or support, and how we use them.", title: "Privacy policy", sections: [draft,
     { type: "text", heading: "What we collect", text: "Details you share when requesting a quote or support, such as name, company, phone and email." },
     { type: "text", heading: "How we use it", text: "To respond, deliver services and send updates you ask for. We do not sell personal data." }] },
 ];

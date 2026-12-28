@@ -1,40 +1,50 @@
-// One route for every product, add-on and legal page. Add a page by adding it to data/products.js.
-import Link from "next/link";
+// One route for every service, product, add-on, location and legal page.
+// Add a page by adding it to data/services.js, data/products.js or data/locations.js.
 import { notFound } from "next/navigation";
-import { allPages } from "@/data/products";
+import { pages, pageBySlug, trailFor } from "@/data/pages";
+import { posts } from "@/data/posts";
+import { pageMeta, pageGraph } from "@/lib/seo";
 import PageSections from "@/components/PageSections";
-import { pageNotes } from "@/data/site";
-import EmailButton from "@/components/EmailButton";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import ContactRow from "@/components/ContactRow";
+import Related from "@/components/Related";
+import QuoteForm from "@/components/QuoteForm";
+import JsonLd from "@/components/JsonLd";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => allPages.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => pages.map((p) => ({ slug: p.slug }));
 export const generateMetadata = ({ params }) => {
-  const p = allPages.find((x) => x.slug === params.slug);
-  if (!p) return {};
-  const firstText = p.sections.find((s) => s.type === "text" && s.text)?.text;
-  const description = (p.summary || firstText || p.title).slice(0, 160);
-  return {
-    title: p.title, // the site name is added automatically (see app/layout.jsx)
-    description,
-    alternates: { canonical: `/${p.slug}` },
-    openGraph: { title: p.title, description, url: `/${p.slug}` },
-  };
+  const p = pageBySlug(params.slug);
+  return p ? pageMeta({ title: p.seoTitle, description: p.seoDescription, path: `/${p.slug}` }) : {};
 };
 
 export default function Page({ params }) {
-  const page = allPages.find((p) => p.slug === params.slug);
+  const page = pageBySlug(params.slug);
   if (!page) notFound();
-  const lines = [`I would like to know more about: ${page.title}`, pageNotes[page.slug] || "", "", "Please share the details and pricing."];
+  const trail = trailFor(page);
+  const legal = page.kind === "legal";
+  const faqs = page.sections.filter((s) => s.type === "faqs").flatMap((s) => s.items);
+  const related = (page.related || []).map(pageBySlug).map((p) => ({ href: `/${p.slug}`, title: p.nav ? (p.kind === "location" ? `Tally partner: ${p.nav}` : p.nav) : p.title, text: p.summary }));
+  const guides = posts.filter((p) => p.related.includes(page.slug)).slice(0, 3).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.summary }));
+  const [first, ...rest] = page.sections;
   return (
-    <div className="pg"><div className="w">
-      <Link className="back" href="/">← Back to home</Link>
+    <main className="pg"><div className="w">
+      <JsonLd graph={pageGraph({
+        path: `/${page.slug}`, title: page.seoTitle, description: page.seoDescription, trail, faqs, updated: page.updated,
+        service: legal ? undefined : { name: page.title, areas: page.areas },
+      })} />
+      <Breadcrumbs trail={trail} />
       <h1>{page.title}</h1>
-      <PageSections page={page} />
-      <div className="rel">
-        <Link className="btn g s" href="/#products">All products</Link>
-        <Link className="btn g s" href="/#quote">Get a quote</Link>
-        <EmailButton className="btn or s" subject={`Enquiry – ${page.title}`} lines={lines}>Email us about this</EmailButton>
-      </div>
-    </div></div>
+      <PageSections page={{ ...page, sections: [first] }} />
+      {!legal && <ContactRow topic={page.title} />}
+      <PageSections page={{ ...page, sections: rest }} />
+      {!legal && <>
+        <Related heading="Related services and products" items={related} />
+        <Related heading="Helpful guides" items={guides} />
+        <h2 id="quote">Get a quotation</h2>
+        <p>Tell us what you need. We reply within 24 hours.</p>
+        <QuoteForm service={page.quote} />
+      </>}
+    </div></main>
   );
 }

@@ -10,7 +10,7 @@ export default function Header() {
       <div className="top"><div className="w">
         <span>{company.address}</span>
         <span className="top-r">
-          <span>{company.phones[0]} · {company.email}</span>
+          <span><a data-place="top-bar" href={`tel:${company.phones[0].replace(/-/g, "")}`}>{company.phones[0]}</a> · <a href={`mailto:${company.email}`}>{company.email}</a></span>
           <SocialLinks variant="top" />
         </span>
       </div></div>

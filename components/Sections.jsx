@@ -1,7 +1,9 @@
 // Static home-page sections. Text lives in data/site.js and data/products.js.
 import Link from "next/link";
-import { company, stats, about, services, alsoProvide, testimonials, waLink, serviceMessage } from "@/data/site";
+import { company, stats, about, services, alsoProvide, testimonials, waLink, serviceMessage, homeFaqs } from "@/data/site";
 import { products, addons } from "@/data/products";
+import { locationPages } from "@/data/locations";
+import Rich from "./Rich";
 
 export function Stats() {
   return (
@@ -44,11 +46,8 @@ const WaIcon = () => (
 const badges = { tallydrive: "Free with active TSS", server: "For 10+ users", "tally-2fa": "30 days free trial" };
 const fromPrice = (text) => text.match(/From (₹[\d,]+(?:\/\w+| per user per month)?)/)?.[1];
 
-export function Products() {
+export function ProductGrid() {
   return (
-    <section id="products" className="alt"><div className="w">
-      <div className="eb">Products</div><h2>TallyPrime products and subscriptions</h2>
-      <p className="sub">Open any product for features, pricing and FAQs.</p>
       <div className="grid">{products.map((p) => {
         const price = fromPrice(p.summary);
         return (
@@ -60,6 +59,16 @@ export function Products() {
           </Link>
         );
       })}</div>
+  );
+}
+
+// Grid of product cards, also used on /products
+export function Products() {
+  return (
+    <section id="products" className="alt"><div className="w">
+      <div className="eb">Products</div><h2>TallyPrime products and subscriptions</h2>
+      <p className="sub">Open any product for features, pricing and FAQs.</p>
+      <ProductGrid />
     </div></section>
   );
 }
@@ -71,7 +80,7 @@ export function Services() {
       <p className="sub">Tap “View details and pricing” on any service and we reply on WhatsApp with the details.</p>
       <div className="grid">{services.map((s) => (
         <div className="card scard" key={s.title}>
-          <h3>{s.title}</h3><p>{s.text}</p>
+          <h3><Link href={`/${s.slug}`}>{s.title}</Link></h3><p>{s.text} <Link className="tl" href={`/${s.slug}`} aria-label={`Read about ${s.title}`}>Read more</Link></p>
           <a className="cta wa-cta" target="_blank" rel="noopener" href={waLink(serviceMessage(s.title))} aria-label={`View details and pricing for ${s.title} on WhatsApp`}>
             <WaIcon /> View details and pricing <Arrow />
           </a>
@@ -79,6 +88,7 @@ export function Services() {
       ))}</div>
       <p style={{ margin: "34px 0 0", fontWeight: 700 }}>We also provide</p>
       <ul className="ex">{alsoProvide.map((t) => <li key={t}>{t}</li>)}</ul>
+      <p style={{ margin: "26px 0 0" }}><Link className="btn g" href="/services">See all Tally services</Link></p>
     </div></section>
   );
 }
@@ -99,6 +109,27 @@ export function Addons() {
       <div className="grid">{addons.map((a) => (
         <Link className="card pcard" key={a.slug} href={`/${a.slug}`}><h3>{a.title}</h3><p>{a.summary}</p><span className="cta ghost">View details <Arrow /></span></Link>
       ))}</div>
+    </div></section>
+  );
+}
+
+export function Areas() {
+  return (
+    <section id="areas" className="alt"><div className="w">
+      <div className="eb">Areas we serve</div><h2>Tally partner for Mumbai, Navi Mumbai and beyond</h2>
+      <p className="sub">Our office is in Airoli. We visit clients in and around Mumbai and work online with businesses everywhere else.</p>
+      <div className="grid">{locationPages.map((p) => (
+        <Link className="card pcard" key={p.slug} href={`/${p.slug}`}><h3>Tally partner in {p.nav}</h3><p>{p.summary}</p><span className="cta ghost">How we work here <Arrow /></span></Link>
+      ))}</div>
+    </div></section>
+  );
+}
+
+export function HomeFaqs() {
+  return (
+    <section id="faq"><div className="w faqw">
+      <div className="eb">Questions</div><h2>Common questions about our Tally services</h2>
+      <div style={{ marginTop: 28 }}>{homeFaqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p><Rich text={a} /></p></details>)}</div>
     </div></section>
   );
 }

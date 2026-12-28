@@ -1,11 +1,12 @@
 "use client";
 // Quote form: builds an email draft to company.email (see mailLink in data/site.js).
 import { useState } from "react";
-import { company, quoteServices, quoteSizes, serviceNotes } from "@/data/site";
+import { company, quoteServices, quoteSizes, serviceNotes, waLink } from "@/data/site";
 import EmailButton from "./EmailButton";
 
-export default function QuoteForm() {
-  const [svc, setSvc] = useState(quoteServices[0]);
+// service: option selected at the start, so each page opens with its own service
+export default function QuoteForm({ service }) {
+  const [svc, setSvc] = useState(quoteServices.includes(service) ? service : quoteServices[0]);
   const [size, setSize] = useState(quoteSizes[0]);
   const [name, setName] = useState("");
 
@@ -27,6 +28,8 @@ export default function QuoteForm() {
       <label>Team size<select value={size} onChange={(e) => setSize(e.target.value)}>{quoteSizes.map((s) => <option key={s}>{s}</option>)}</select></label>
       <label>Name or company<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your company name" /></label>
       <EmailButton className="btn f or" subject={subject} lines={lines}>Draft my quote email</EmailButton>
+      <a className="btn f wab" target="_blank" rel="noopener" data-place="quote-form"
+        href={waLink(`Hello Planet Accounting Solutions, please send me a quotation.\nService: ${svc}\nTeam size: ${size}${name ? `\nCompany / name: ${name}` : ""}`)}>Send on WhatsApp instead</a>
       <p className="mailnote">
         Sends a ready-made email to <b>{company.email}</b>. Choose Gmail, Outlook or your own mail app.
       </p>
