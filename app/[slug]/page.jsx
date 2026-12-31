@@ -10,6 +10,8 @@ import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
 import QuoteForm from "@/components/QuoteForm";
 import JsonLd from "@/components/JsonLd";
+import SupportForm from "@/components/SupportForm";
+import CookieSettings from "@/components/CookieSettings";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => pages.map((p) => ({ slug: p.slug }));
@@ -37,7 +39,13 @@ export default function Page({ params }) {
       <h1>{page.title}</h1>
       <PageSections page={{ ...page, sections: [first] }} />
       {!legal && <ContactRow topic={page.title} />}
+      {page.slug === "tally-support" && <>
+        <h2 id="support-form">Request support</h2>
+        <p>Tell us the problem and we will have the details ready when we call you.</p>
+        <SupportForm />
+      </>}
       <PageSections page={{ ...page, sections: rest }} />
+      {page.slug === "privacy" && <p><CookieSettings className="btn g" /></p>}
       {!legal && <>
         <Related heading="Related services and products" items={related} />
         <Related heading="Helpful guides" items={guides} />

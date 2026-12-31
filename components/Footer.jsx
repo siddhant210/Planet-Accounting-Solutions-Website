@@ -4,6 +4,7 @@ import { products } from "@/data/products";
 import { legal } from "@/data/legal";
 import { servicePages } from "@/data/services";
 import { locationPages } from "@/data/locations";
+import CookieSettings from "./CookieSettings";
 import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
@@ -11,13 +12,13 @@ export default function Footer() {
     <>
       <footer><div className="w"><div className="g">
         <div>
-          <div className="brand" style={{ color: "#fff" }}><img src="/logo.png" alt="" width="46" height="46" style={{ width: 46, height: 46 }} /><span>{company.name}</span></div>
+          <div className="brand"><img src="/logo.png" alt="" width="46" height="46" style={{ width: 46, height: 46 }} /><span>{company.name}</span></div>
           <p style={{ marginTop: 14 }}>5 Star Tally partner in Airoli, serving Navi Mumbai, Mumbai and Thane on-site and all of India online.</p>
           <p className="fol">Follow us</p>
           <SocialLinks variant="foot" />
         </div>
         <div><h4>Company</h4><Link href="/about">About us</Link><Link href="/services">All services</Link><Link href="/products">Products and add-ons</Link><Link href="/blog">Blog and guides</Link><Link href="/contact">Contact</Link>
-          {legal.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.title}</Link>)}</div>
+          {legal.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.title}</Link>)}<CookieSettings /></div>
         <div><h4>Services</h4>{servicePages.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.nav}</Link>)}</div>
         <div><h4>Products</h4>{products.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.title}</Link>)}</div>
         <div id="contact"><h4>Contact</h4>{company.address}

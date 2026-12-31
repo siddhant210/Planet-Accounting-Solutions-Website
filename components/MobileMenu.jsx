@@ -20,7 +20,7 @@ export default function MobileMenu({ items }) {
       {open && (
         <div className="mm" onClick={() => setOpen(false)}>
           {items.map((n) => <Link key={n.label} href={n.href}>{n.label}</Link>)}
-          <Link className="btn or" href="/#quote">Get a free quote</Link>
+          <Link className="btn" href="/#quote">Get a free quote</Link>
           <SocialLinks variant="menu" />
         </div>
       )}
