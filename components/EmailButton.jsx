@@ -2,6 +2,7 @@
 // A button that opens a small chooser: Gmail, Outlook, the visitor's own mail app, or copy the text.
 // Used by every quote / price / enquiry button. The draft itself is built in data/site.js.
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { company, mailLink, gmailLink, outlookLink, draftText } from "@/data/site";
 import Captcha, { getPass } from "./Captcha";
 import { track } from "@/lib/track";
@@ -34,7 +35,7 @@ export default function EmailButton({ subject, lines, className, children, to = 
   return (
     <>
       <button type="button" className={className} onClick={start}>{children}</button>
-      {open && (
+      {open && createPortal(
         <div className="em-back" onClick={close}>
           <div className="em-box" role="dialog" aria-modal="true" aria-label="Choose how to send your email" onClick={(e) => e.stopPropagation()}>
             <button type="button" className="em-x" onClick={close} aria-label="Close">×</button>
@@ -55,7 +56,7 @@ export default function EmailButton({ subject, lines, className, children, to = 
             </button>
             </>}
           </div>
-        </div>
+        </div>, document.body // outside the form, so it always covers the whole screen
       )}
     </>
   );
