@@ -11,7 +11,7 @@ export default function ClickTracker() {
     const onClick = (e) => {
       const a = e.target.closest?.("a[href]");
       const kind = a && kinds.find(([start]) => a.getAttribute("href").startsWith(start));
-      if (kind) track(kind[1], { link_place: a.dataset.place || "page" });
+      if (kind && !a.dataset.blocked) track(kind[1], { link_place: a.dataset.place || "page" });
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);

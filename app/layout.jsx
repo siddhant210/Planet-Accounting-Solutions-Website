@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
+import CookieBanner from "@/components/CookieBanner";
 import { SITE_URL, businessNode, websiteNode } from "@/lib/seo";
 
 // Each page sets its own title, description, canonical address and share card with pageMeta() in lib/seo.js.
@@ -37,6 +38,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <CookieBanner />
         <Analytics />
       </body>
     </html>

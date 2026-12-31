@@ -32,7 +32,7 @@ In this order. The first five matter more than any further page.
 3. **Check the www redirect straight after deploying.** Until this version, `www.planetsol.co.in` and `planetsol.co.in` both showed the full site, so Google saw two copies. The code now sends www to the address without www. Open both. If either shows "too many redirects", your hosting panel is redirecting the opposite way: remove that rule there, or remove the www rule in `next.config.mjs`.
 4. **Set up Search Console** and submit the sitemap (section 3).
 5. **Complete the Google Business Profile** (section 5).
-6. **Policy pages.** `/terms`, `/refund` and `/privacy` now show the company's own text, kept in `data/legal.js`. Change `LEGAL_DATE` there when you edit them. The privacy policy should mention analytics if you turn it on.
+6. **Policy pages.** `/terms`, `/refund` and `/privacy` now show the company's own text, kept in `data/legal.js`. Change `LEGAL_DATE` there when you edit them. The consent checkboxes and cookie banner text are in `data/consent.js`. Analytics (GA4, Tag Manager, Clarity) loads only for visitors who click "Accept All", so reports will show fewer visits than the real number.
 7. **Confirm the facts** listed below.
 
 ### Facts to confirm

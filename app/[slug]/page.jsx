@@ -9,6 +9,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
 import QuoteForm from "@/components/QuoteForm";
+import CookieSettings from "@/components/CookieSettings";
+import SupportForm from "@/components/SupportForm";
 import JsonLd from "@/components/JsonLd";
 
 export const dynamicParams = false;
@@ -38,6 +40,12 @@ export default function Page({ params }) {
       <PageSections page={{ ...page, sections: [first] }} />
       {!legal && <ContactRow topic={page.title} />}
       <PageSections page={{ ...page, sections: rest }} />
+      {page.slug === "privacy" && <CookieSettings />}
+      {page.slug === "tally-support" && <>
+        <h2 id="support-request">Request support</h2>
+        <p>Fill this in and your message to our support team is written for you.</p>
+        <SupportForm />
+      </>}
       {!legal && <>
         <Related heading="Related services and products" items={related} />
         <Related heading="Helpful guides" items={guides} />

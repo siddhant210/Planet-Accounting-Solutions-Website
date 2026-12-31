@@ -1,7 +1,11 @@
-// Loads tracking tools, but only those whose ID is set (see .env.example).
+"use client";
+// Loads tracking tools, but only after the visitor clicks "Accept All" in the cookie banner,
+// and only those whose ID is set (see .env.example).
 // If a Tag Manager ID is set, GA4 is expected to be configured inside Tag Manager, so it is not loaded twice.
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import ClickTracker from "./ClickTracker";
+import { CHOICE_EVENT, getChoice } from "@/lib/cookies";
 
 const clean = (id) => (/^[A-Za-z0-9-]+$/.test(id || "") ? id : "");
 const GTM = clean(process.env.NEXT_PUBLIC_GTM_ID);
@@ -9,6 +13,14 @@ const GA4 = clean(process.env.NEXT_PUBLIC_GA4_ID);
 const CLARITY = clean(process.env.NEXT_PUBLIC_CLARITY_ID);
 
 export default function Analytics() {
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    setAllowed(getChoice() === "all");
+    const onChoice = (e) => setAllowed(e.detail === "all");
+    window.addEventListener(CHOICE_EVENT, onChoice);
+    return () => window.removeEventListener(CHOICE_EVENT, onChoice);
+  }, []);
+  if (!allowed) return null;
   if (!GTM && !GA4 && !CLARITY) return null;
   return (
     <>
