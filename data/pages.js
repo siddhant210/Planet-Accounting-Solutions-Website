@@ -1,5 +1,6 @@
 // Joins every page of the site into one list. Used by the routes, sitemap, llms.txt and related links.
-import { products, addons, legal } from "./products";
+import { products, addons } from "./products";
+import { legal } from "./legal";
 import { servicePages } from "./services";
 import { locationPages } from "./locations";
 

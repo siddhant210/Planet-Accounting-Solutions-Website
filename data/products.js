@@ -217,20 +217,3 @@ export const addons = [
     { type: "text", text: "Maintain society accounting with auto bill generation and much more." },
     { type: "cta", label: "Request this add-on", message: "I want the Housing Society Module" } ] },
 ];
-
-// Draft legal text. Replace with your real policies after legal review.
-const draft = { type: "note", text: "Draft text for your review. Please have it checked by your legal advisor before publishing." };
-export const legal = [
-  { slug: "terms", seoTitle: "Terms of Service | Planet Accounting Solutions", seoDescription: "Terms for Tally licences, cloud, AMC, training, customisation and support from Planet Accounting Solutions, Airoli, Navi Mumbai.", title: "Terms of service", sections: [draft,
-    { type: "text", heading: "Services", text: "Planet Accounting Solutions provides Tally licences, cloud, AMC, training, customisation and support as agreed in each quotation." },
-    { type: "text", heading: "Payments and renewals", text: "Fees, renewal dates and scope are confirmed in writing before work begins." },
-    { type: "text", heading: "Support", text: "Support is provided during business hours by phone, online and on-site where contracted." }] },
-  { slug: "refund", seoTitle: "Refund Policy | Planet Accounting Solutions", seoDescription: "How refunds work for Tally licences, training, customisation and cloud services bought from Planet Accounting Solutions.", title: "Refund policy", sections: [draft,
-    { type: "text", heading: "Licences", text: "Licences issued by Tally Solutions follow the vendor’s own terms." },
-    { type: "text", heading: "Services", text: "Refund eligibility for training, customisation and cloud services depends on work delivered and is agreed in the quotation." }] },
-  { slug: "privacy", seoTitle: "Privacy Policy | Planet Accounting Solutions", seoDescription: "What details Planet Accounting Solutions collects when you ask for a quote or support, and how we use them.", title: "Privacy policy", sections: [draft,
-    { type: "text", heading: "What we collect", text: "Details you share when requesting a quote or support, such as name, company, phone and email." },
-    { type: "text", heading: "How we use it", text: "To respond, deliver services and send updates you ask for. We do not sell personal data." }] },
-];
-
-export const allPages = [...products, ...addons, ...legal];
