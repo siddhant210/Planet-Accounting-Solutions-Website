@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { company, waLink } from "@/data/site";
-import { products, legal } from "@/data/products";
+import { products } from "@/data/products";
+import { legal } from "@/data/legal";
 import { servicePages } from "@/data/services";
 import { locationPages } from "@/data/locations";
 import SocialLinks from "./SocialLinks";

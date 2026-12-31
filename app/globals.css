@@ -558,3 +558,18 @@ header { transition: box-shadow .25s; }
   .tbl table { font-size: 14px; }
   .tbl th, .tbl td { padding: 10px 12px; }
 }
+
+/* Policy pages: plain document, no decoration */
+.doc { background: #fff; padding-top: 44px; }
+.doc .w { max-width: 800px; }
+.doc h1 { font-size: 32px; font-weight: 700; letter-spacing: 0; padding-bottom: 0; margin-bottom: 20px; }
+.doc h1:after { display: none; }
+.doc h2 { font-size: 19px; font-weight: 700; letter-spacing: 0; margin: 30px 0 8px; }
+.doc p, .doc li { color: var(--tx); }
+.doc p { margin: 0 0 12px; }
+.doc ul { margin: 0 0 12px; padding-left: 22px; }
+.doc li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.doc .crumbs ol { font-weight: 400; }
+:root[data-theme="dark"] .doc { background: var(--bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .doc { background: var(--bg); } }
+@media (max-width: 760px) { .doc { padding-top: 28px; } .doc h1 { font-size: 26px; } .doc h2 { font-size: 18px; } }

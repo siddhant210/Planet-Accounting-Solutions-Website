@@ -38,6 +38,8 @@ const moved = {
   "/our_products.html": "/products",
   "/blog.html": "/blog",
   "/PrivacyPolicy.html": "/privacy",
+  "/RefundPolicy.html": "/refund",
+  "/TermsOfService.html": "/terms",
   "/detailAWS.html": "/tally-on-cloud",
   "/detailServer.html": "/server",
   "/detailWhatsApp.html": "/whatsapp",

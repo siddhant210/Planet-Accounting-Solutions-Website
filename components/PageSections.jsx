@@ -29,6 +29,8 @@ function Section({ s, page }) {
   const head = s.heading && <h2>{s.heading}</h2>;
   switch (s.type) {
     case "text": return <>{head}<p className={s.lead ? "lead" : undefined}><Rich text={s.text} /></p></>;
+    case "legal": return <>{head}{s.body.map((b, i) => typeof b === "string" ? <p key={i}>{b}</p>
+      : <ul key={i}>{b.map((li, j) => <li key={j}>{typeof li === "string" ? li : <><strong>{li[0]}:</strong> {li[1]}</>}</li>)}</ul>)}</>;
     case "note": return <div className="note"><Rich text={s.text} /></div>;
     case "steps": return <>{head}<ol className="st">{s.items.map(([t, d]) => <li key={t}><b>{t}</b><span><Rich text={d} /></span></li>)}</ol></>;
     case "table": return (
