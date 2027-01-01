@@ -1,69 +1,13 @@
-// Drawings used on the site. They follow the logo: three orbits in green, orange and gold.
+// Drawings used on the site. They use one accent colour on neutral tones. The orbits come from the logo.
 // All are decoration, so screen readers skip them. Colours are in app/globals.css (.art).
 const Svg = ({ box, className = "", children }) => <svg className={`art ${className}`} viewBox={box} aria-hidden="true" focusable="false">{children}</svg>;
 const Bar = ({ x, y, w, h = 7, c = "ln" }) => <rect className={c} x={x} y={y} width={w} height={h} rx={h / 2} />;
 const Tick = ({ x, y, s = 1, c = "no" }) => <path className={c} d={`M${x} ${y}l${4 * s} ${4 * s} ${8 * s}-${9 * s}`} fill="none" strokeWidth={2.4 * s} strokeLinecap="round" strokeLinejoin="round" />;
 
-// A GST invoice page. x, y = top left corner
-function Invoice({ x, y }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect className="pp" width="200" height="252" rx="10" />
-      <rect className="gn" width="200" height="40" rx="10" /><rect className="gn" y="26" width="200" height="14" />
-      <text className="tw" x="16" y="26" fontSize="15">Tax invoice</text>
-      <Bar x={16} y={56} w={74} c="ink" /><Bar x={16} y={70} w={52} />
-      <g className="ink">{[[0, 0], [2, 0], [4, 0], [1, 1], [3, 1], [0, 2], [2, 2], [3, 2], [4, 3], [1, 3], [0, 4], [2, 4], [4, 4]].map(([a, b]) => <rect key={`${a}${b}`} x={152 + a * 6} y={54 + b * 6} width="6" height="6" />)}</g>
-      <path className="rule" d="M16 98h168" />
-      {[112, 134, 156].map((v, i) => <g key={v}><Bar x={16} y={v} w={[88, 70, 96][i]} /><Bar x={146} y={v} w={38} c="ink" /></g>)}
-      <path className="rule" d="M16 178h168" />
-      <text className="tm" x="16" y="200" fontSize="12">CGST + SGST</text><text className="tm" x="184" y="200" fontSize="12" textAnchor="end">₹1,800</text>
-      <text className="tx" x="16" y="230" fontSize="16">Total</text><text className="tx" x="184" y="230" fontSize="19" textAnchor="end">₹11,800</text>
-    </g>
-  );
-}
-
-export function HeroArt() {
-  const ring = "M-262 0a262 100 0 1 0 524 0a262 100 0 1 0-524 0";
-  const orbits = [[-32, "gn"], [32, "or"], [90, "gd"]];
-  return (
-    <Svg box="0 0 600 560" className="hero-art">
-      <g transform="translate(300 280)">
-        {orbits.map(([r, c]) => <path key={c} className={`o-${c}`} d={ring} transform={`rotate(${r})`} fill="none" strokeWidth="3" />)}
-      </g>
-      <Invoice x={200} y={150} />
-      <g transform="translate(300 280)">
-        {orbits.map(([r, c], i) => <g key={c} transform={`rotate(${r})`}><circle className={`${c} sat sat${i}`} r="10" /></g>)}
-      </g>
-      {/* WhatsApp message */}
-      <g transform="translate(374 72)">
-        <path className="wa-b" d="M12 0h176a12 12 0 0 1 12 12v72a12 12 0 0 1-12 12H26L8 110V90A12 12 0 0 1 0 80V12A12 12 0 0 1 12 0z" />
-        <rect className="pp" x="12" y="12" width="176" height="44" rx="6" /><rect className="mr" x="20" y="20" width="24" height="28" rx="3" /><text className="tw" x="32" y="38" fontSize="9" textAnchor="middle">PDF</text>
-        <text className="tx" x="54" y="32" fontSize="12">Invoice 0142</text><text className="tm" x="54" y="47" fontSize="11">Pay by UPI</text>
-        <text className="wt" x="14" y="78" fontSize="13">Sent on WhatsApp</text><Tick x={166} y={74} c="tk" /><Tick x={173} y={74} c="tk" />
-      </g>
-      {/* Sales chart */}
-      <g transform="translate(28 96)">
-        <rect className="pp" width="150" height="116" rx="10" /><text className="tx" x="16" y="28" fontSize="13">Sales</text>
-        {[[16, 30, "gn"], [40, 44, "gn"], [64, 36, "gn"], [88, 58, "gn"], [112, 66, "or"]].map(([x, h, c]) => <rect key={x} className={c} x={x} y={102 - h} width="18" height={h} rx="3" />)}
-      </g>
-      {/* Cloud */}
-      <g transform="translate(392 372)">
-        <path className="gd" d="M44 96a34 34 0 0 1-4-67.8A48 48 0 0 1 132 38a29 29 0 0 1 2 58z" />
-        <text className="tx2" x="88" y="74" fontSize="15" textAnchor="middle">Tally on cloud</text>
-      </g>
-      {/* GST filed */}
-      <g transform="translate(36 384)">
-        <rect className="or" width="172" height="66" rx="10" /><circle className="pp" cx="34" cy="33" r="17" /><Tick x={28} y={34} s={1.05} c="tko" />
-        <text className="tx2" x="62" y="30" fontSize="14">E-invoice</text><text className="tx2 thin" x="62" y="48" fontSize="13">IRN generated</text>
-      </g>
-    </Svg>
-  );
-}
-
 // Large orbits for coloured bands
 export const Orbits = () => (
   <Svg box="-300 -300 600 600" className="orbits">
-    {[[-32, "gn"], [32, "or"], [90, "gd"]].map(([r, c]) => <ellipse key={c} className={`o-${c}`} rx="290" ry="112" transform={`rotate(${r})`} fill="none" strokeWidth="2.5" />)}
+    {[[-32, ""], [32, "hot"], [90, ""]].map(([r, c]) => <ellipse key={r} className={c} rx="290" ry="112" transform={`rotate(${r})`} fill="none" strokeWidth="2.5" />)}
   </Svg>
 );
 
