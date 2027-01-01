@@ -5,6 +5,7 @@ import { products, addons } from "@/data/products";
 import { locationPages } from "@/data/locations";
 import Rich from "./Rich";
 import Rows from "./Rows";
+import { art } from "./Art";
 
 export function Stats() {
   return (
@@ -37,11 +38,22 @@ export function About() {
 const badges = { tallydrive: "Free with active TSS", server: "For 10+ users", "tally-2fa": "30 days free trial" };
 const fromPrice = (text) => text.match(/From (₹[\d,]+(?:\/\w+| per user per month)?)/)?.[1];
 
+const note = (p) => { const price = fromPrice(p.summary); return price ? `From ${price}` : badges[p.slug] || "Price on request"; };
+const text = (p) => p.summary.replace(/\s*From ₹.*$/, "");
+
+// Products with a picture come first as large tiles, the rest follow as a list
 export function ProductGrid() {
-  return <Rows items={products.map((p) => {
-    const price = fromPrice(p.summary);
-    return { href: `/${p.slug}`, title: p.title, text: p.summary.replace(/\s*From ₹.*$/, ""), note: price ? `From ${price}` : badges[p.slug] || "Price on request" };
-  })} />;
+  return (
+    <>
+      <div className="tiles">{products.filter((p) => art[p.slug]).map((p, i) => (
+        <Link className={`tile t${i}`} key={p.slug} href={`/${p.slug}`}>
+          {art[p.slug]}
+          <div><h3>{p.title}</h3><p>{text(p)}</p><span className="rn">{note(p)}</span></div>
+        </Link>
+      ))}</div>
+      <Rows items={products.filter((p) => !art[p.slug]).map((p) => ({ href: `/${p.slug}`, title: p.title, text: text(p), note: note(p) }))} />
+    </>
+  );
 }
 
 // List of products, also used on /products
@@ -61,8 +73,9 @@ export function Services() {
       <h2>Customised solutions for your successful business</h2>
       <p className="sub">Read about any service here, or ask for its details and pricing on WhatsApp.</p>
       <div className="grid">
-        {services.map((s) => (
-          <div className="card" key={s.title}>
+        {[...services].sort((a, b) => !!art[b.slug] - !!art[a.slug]).map((s) => (
+          <div className={art[s.slug] ? "card wide" : "card"} key={s.title}>
+            {art[s.slug]}
             <h3><Link href={`/${s.slug}`}>{s.title}</Link></h3><p>{s.text}</p>
             <div className="card-l">
               <Link href={`/${s.slug}`} aria-label={`Read about ${s.title}`}>Read more</Link>
@@ -82,7 +95,7 @@ export function Services() {
 
 export function Testimonials() {
   return (
-    <section className="alt"><div className="w">
+    <section className="deep"><div className="w">
       <h2>What our clients say</h2>
       <div className="tm">{testimonials.map((t) => <figure key={t.name}><blockquote>{t.text}</blockquote><figcaption>{t.name}</figcaption></figure>)}</div>
     </div></section>

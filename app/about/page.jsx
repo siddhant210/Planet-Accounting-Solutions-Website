@@ -1,3 +1,4 @@
+import PageHead from "@/components/PageHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
@@ -14,12 +15,15 @@ const card = (slug) => { const p = pageBySlug(slug); return { href: `/${slug}`, 
 
 export default function About() {
   return (
-    <main className="pg"><div className="w">
+    <main className="pg">
       <JsonLd graph={pageGraph({ path: "/about", title, description, trail, pageType: "AboutPage" })} />
+      <PageHead>
       <Breadcrumbs trail={trail} />
       <h1>About Planet Accounting Solutions</h1>
       <p className="lead">Planet Accounting Solutions is a 5 Star certified Tally partner based in Airoli, Navi Mumbai. For over 15 years we have supplied, set up, customised and supported Tally for businesses in Navi Mumbai, Mumbai and across India.</p>
       <ContactRow topic="Planet Accounting Solutions" demo="Book a consultation" />
+      </PageHead>
+      <div className="w">
       <h2>In numbers</h2>
       <div className="fl">{stats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}</div>
       <h2>What we do</h2>
