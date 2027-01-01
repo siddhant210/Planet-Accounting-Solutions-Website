@@ -3,6 +3,7 @@
 // The question comes from /api/captcha (see lib/captcha.js). If that endpoint can't be reached,
 // a simple in-browser sum is used so visitors can still email you.
 import { useEffect, useRef, useState } from "react";
+import ProgressButton from "./ProgressButton";
 
 const KEY = "planet-pass";
 
@@ -27,6 +28,8 @@ export default function Captcha({ onPass, compact = false }) {
   const [answer, setAnswer] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const passed = (pass) => { setDone(true); setTimeout(() => onPass?.(pass), 600); }; // time to see the tick
   const shown = useRef(Date.now());
   const hp = useRef(null);
   const input = useRef(null);
@@ -44,13 +47,13 @@ export default function Captcha({ onPass, compact = false }) {
 
   async function submit(e) {
     e.preventDefault(); e.stopPropagation();
-    if (!ch || busy || !answer.trim()) return;
+    if (!ch || busy || done || !answer.trim()) return;
     setErr("");
     if (hp.current?.value) return; // bot
     if (ch.local) {
       if (Number(answer) === ch.answer && Date.now() - shown.current > 1200) {
         const p = { pass: "local", exp: Date.now() + 12 * 3600_000, local: true };
-        savePass(p); onPass?.(p.pass);
+        savePass(p); passed(p.pass);
       } else { setErr("That answer was not right. Please try again."); setCh(localChallenge()); setAnswer(""); }
       return;
     }
@@ -61,7 +64,7 @@ export default function Captcha({ onPass, compact = false }) {
         body: JSON.stringify({ token: ch.token, answer, website: hp.current?.value || "", ms: Date.now() - shown.current }),
       });
       const j = await r.json();
-      if (j.ok) { savePass({ pass: j.pass, exp: j.exp }); onPass?.(j.pass); }
+      if (j.ok) { savePass({ pass: j.pass, exp: j.exp }); passed(j.pass); }
       else { setErr(j.error || "Please try again."); load(); }
     } catch { setErr("Connection problem. Please try again."); load(); }
     setBusy(false);
@@ -75,7 +78,7 @@ export default function Captcha({ onPass, compact = false }) {
       </div>
       <div className="cap-row">
         <div className="cap-img" aria-live="polite">
-          {!ch ? <span className="cap-load">Loading…</span>
+          {!ch ? <span className="cap-load sk" role="status" aria-label="Loading" />
             : ch.local ? <span className="cap-txt">{ch.text}</span>
             : <img src={ch.image} alt="Sum to solve, shown as a picture" width="168" height="56" />}
         </div>
@@ -87,7 +90,7 @@ export default function Captcha({ onPass, compact = false }) {
       <input ref={hp} className="cap-hp" type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="cap-row">
         <input ref={input} inputMode="numeric" pattern="-?[0-9]*" maxLength={4} value={answer} onChange={(e) => setAnswer(e.target.value.replace(/[^\d-]/g, ""))} placeholder="Your answer" aria-label="Answer to the sum" />
-        <button className="btn" disabled={busy || !ch}>{busy ? "Checking…" : "Continue"}</button>
+        <ProgressButton state={done ? "done" : busy ? "busy" : "idle"} disabled={!ch}>Continue</ProgressButton>
       </div>
       {err && <p className="cap-err" role="alert">{err}</p>}
     </form>

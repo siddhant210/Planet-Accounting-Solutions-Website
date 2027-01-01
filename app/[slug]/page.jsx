@@ -9,6 +9,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
 import QuoteForm from "@/components/QuoteForm";
+import { Icon } from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import SupportForm from "@/components/SupportForm";
 import CookieSettings from "@/components/CookieSettings";
@@ -36,6 +37,7 @@ export default function Page({ params }) {
         service: legal ? undefined : { name: page.title, areas: page.areas },
       })} />
       <Breadcrumbs trail={trail} />
+      {!legal && <Icon for={`/${page.slug}`} tile size={30} className="big" />}
       <h1>{page.title}</h1>
       <PageSections page={{ ...page, sections: [first] }} />
       {!legal && <ContactRow topic={page.title} />}
