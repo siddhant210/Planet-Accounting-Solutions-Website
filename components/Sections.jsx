@@ -1,19 +1,11 @@
 // Static home-page sections. Text lives in data/site.js and data/products.js.
 import Link from "next/link";
-import { company, stats, about, services, alsoProvide, testimonials, waLink, serviceMessage, homeFaqs } from "@/data/site";
+import { company, about, services, alsoProvide, testimonials, waLink, serviceMessage, homeFaqs } from "@/data/site";
 import { products, addons } from "@/data/products";
 import { locationPages } from "@/data/locations";
 import Rich from "./Rich";
 import Rows from "./Rows";
-import { art } from "./Art";
-
-export function Stats() {
-  return (
-    <div className="stats"><div className="w"><div className="sg">
-      {stats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}
-    </div></div></div>
-  );
-}
+import SpotlightCard from "./SpotlightCard";
 
 export function About() {
   return (
@@ -41,17 +33,23 @@ const fromPrice = (text) => text.match(/From (₹[\d,]+(?:\/\w+| per user per mo
 const note = (p) => { const price = fromPrice(p.summary); return price ? `From ${price}` : badges[p.slug] || "Price on request"; };
 const text = (p) => p.summary.replace(/\s*From ₹.*$/, "");
 
-// Products with a picture come first as large tiles, the rest follow as a list
+// Shown first, as large cards. The rest follow as a list.
+const featured = ["tss", "cloud", "whatsapp"];
+const light = { "--spotlight-card-surface": "var(--sf)", "--spotlight-card-border": "var(--ln)", "--spotlight-card-shadow": "none" };
+
 export function ProductGrid() {
+  const isTop = (p) => featured.includes(p.slug);
   return (
     <>
-      <div className="tiles">{products.filter((p) => art[p.slug]).map((p, i) => (
-        <Link className={`tile t${i}`} key={p.slug} href={`/${p.slug}`}>
-          {art[p.slug]}
-          <div><h3>{p.title}</h3><p>{text(p)}</p><span className="rn">{note(p)}</span></div>
-        </Link>
+      <div className="tiles">{products.filter(isTop).map((p) => (
+        <SpotlightCard className="tile" key={p.slug} style={light} spotlightColor="var(--glow)" intensity={0.35} spotlightSize={320}>
+          <Link href={`/${p.slug}`}>
+            <span className={`globe g-${p.slug}`} aria-hidden="true" />
+            <h3>{p.title}</h3><p>{text(p)}</p><span className="rn">{note(p)}</span>
+          </Link>
+        </SpotlightCard>
       ))}</div>
-      <Rows items={products.filter((p) => !art[p.slug]).map((p) => ({ href: `/${p.slug}`, title: p.title, text: text(p), note: note(p) }))} />
+      <Rows items={products.filter((p) => !isTop(p)).map((p) => ({ href: `/${p.slug}`, title: p.title, text: text(p), note: note(p) }))} />
     </>
   );
 }
@@ -73,9 +71,8 @@ export function Services() {
       <h2>Customised solutions for your successful business</h2>
       <p className="sub">Read about any service here, or ask for its details and pricing on WhatsApp.</p>
       <div className="grid">
-        {[...services].sort((a, b) => !!art[b.slug] - !!art[a.slug]).map((s) => (
-          <div className={art[s.slug] ? "card wide" : "card"} key={s.title}>
-            {art[s.slug]}
+        {services.map((s) => (
+          <div className="card" key={s.title}>
             <h3><Link href={`/${s.slug}`}>{s.title}</Link></h3><p>{s.text}</p>
             <div className="card-l">
               <Link href={`/${s.slug}`} aria-label={`Read about ${s.title}`}>Read more</Link>
