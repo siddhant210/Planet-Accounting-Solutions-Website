@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { company, quoteServices, quoteSizes, serviceNotes, waLink } from "@/data/site";
 import EmailButton from "./EmailButton";
+import { MailIcon, WaIcon } from "./ButtonIcons";
 import { ConsentField, useConsent } from "./Consent";
 
 // service: option selected at the start, so each page opens with its own service
@@ -38,10 +39,10 @@ export default function QuoteForm({ service }) {
         I consent to Planet Accounting Solutions collecting and processing my name, contact details, and business requirements to respond to my inquiry, provide quotations, and send service updates. I understand I may withdraw my consent or exercise my data rights at any time by emailing <a className="tl" href={`mailto:${company.supportEmail}`}>{company.supportEmail}</a>, as detailed in the <Link className="tl" href="/privacy" target="_blank">Privacy Policy</Link>.
       </ConsentField>
       <div className="f fm-b">
-        <EmailButton className="btn" allow={consent.ask} subject={subject} lines={lines}>Draft my quote email</EmailButton>
+        <EmailButton className="btn" allow={consent.ask} subject={subject} lines={lines}><MailIcon />Draft my quote email</EmailButton>
         {consent.agreed
-          ? <a className="btn g" target="_blank" rel="noopener" data-place="quote-form" href={wa}>Send on WhatsApp</a>
-          : <button type="button" className="btn g" onClick={consent.ask}>Send on WhatsApp</button>}
+          ? <a className="btn g" target="_blank" rel="noopener" data-place="quote-form" href={wa}><WaIcon />Send on WhatsApp</a>
+          : <button type="button" className="btn g" onClick={consent.ask}><WaIcon />Send on WhatsApp</button>}
       </div>
       <p className="mailnote">
         Sends a ready-made email to <b>{company.email}</b>. Choose Gmail, Outlook or your own mail app.

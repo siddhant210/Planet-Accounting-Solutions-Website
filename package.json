@@ -2,7 +2,20 @@
   "name": "planet-accounting-solutions",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=18.17" },
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start", "seo:check": "node scripts/seo-check.mjs" },
-  "dependencies": { "next": "14.2.35", "react": "18.3.1", "react-dom": "18.3.1" }
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seo:check": "node scripts/seo-check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.98.0",
+    "motion": "15.1.0",
+    "next": "14.2.35",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
 }

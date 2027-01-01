@@ -6,6 +6,7 @@ import { servicePages } from "@/data/services";
 import { locationPages } from "@/data/locations";
 import CookieSettings from "./CookieSettings";
 import SocialLinks from "./SocialLinks";
+import { MailIcon, PhoneIcon, PinIcon } from "./ButtonIcons";
 
 export default function Footer() {
   return (
@@ -21,9 +22,9 @@ export default function Footer() {
           {legal.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.title}</Link>)}<CookieSettings /></div>
         <div><h4>Services</h4>{servicePages.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.nav}</Link>)}</div>
         <div><h4>Products</h4>{products.map((p) => <Link key={p.slug} href={`/${p.slug}`}>{p.title}</Link>)}</div>
-        <div id="contact"><h4>Contact</h4>{company.address}
-          <a href={`mailto:${company.email}`}>{company.email}</a>
-          {company.phones.map((p) => <a key={p} data-place="footer" href={`tel:${p.replace(/-/g, "")}`}>{p}</a>)}
+        <div id="contact"><h4>Contact</h4><span className="fi"><PinIcon />{company.address}</span>
+          <a className="fi" href={`mailto:${company.email}`}><MailIcon />{company.email}</a>
+          {company.phones.map((p) => <a key={p} className="fi" data-place="footer" href={`tel:${p.replace(/-/g, "")}`}><PhoneIcon />{p}</a>)}
           <h4 style={{ marginTop: 20 }}>Areas we serve</h4>{locationPages.map((p) => <Link key={p.slug} href={`/${p.slug}`}>Tally partner in {p.nav}</Link>)}
         </div>
       </div><div className="cp">© {new Date().getFullYear()} {company.name}. All rights reserved.</div></div></footer>

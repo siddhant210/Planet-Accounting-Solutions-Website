@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import EmailButton from "./EmailButton";
 import Captcha, { getPass, clearPass } from "./Captcha";
+import { Next, SendIcon } from "./ButtonIcons";
 import { languages, chatText } from "@/data/chatText";
 
 // Gemini sometimes still writes Markdown: show it as plain text (no **bold**, # headings or "* " bullets)
@@ -76,7 +77,7 @@ export default function Chat() {
           ))}
         </div>
         <div className="starters">
-          {t.starters.map((q) => <button key={q} type="button" className="chip" onClick={() => send(q)}>{q}</button>)}
+          {t.starters.map((q) => <button key={q} type="button" className="chip" onClick={() => send(q)}>{q}<Next /></button>)}
         </div>
       </div>
       <div className="ch">
@@ -97,7 +98,7 @@ export default function Chat() {
         </div>
         <form className="in" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} lang={lang} />
-          <button className="btn" disabled={busy || needCheck}>{t.send}</button>
+          <button className="btn" disabled={busy || needCheck}>{t.send}<SendIcon /></button>
         </form>
       </div>
     </div>
