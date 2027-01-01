@@ -20,7 +20,7 @@ function Tier({ tier, page }) {
       {tier.was && <div className="was">{currency}{tier.was}</div>}
       <div className="n">{currency}{tier.price}<small> {tier.unit}</small></div>
       <ul>{tier.features.map((f) => <li key={f}>{f}</li>)}</ul>
-      <EmailButton className="btn or" subject={subject} lines={lines}>{tier.button}</EmailButton>
+      <EmailButton className="btn" subject={subject} lines={lines}>{tier.button}</EmailButton>
     </div>
   );
 }
@@ -43,7 +43,7 @@ function Section({ s, page }) {
     case "features": return <>{head}<div className="fl">{s.items.map(([t, d]) => <div key={t}><b>{t}</b><span><Rich text={d} /></span></div>)}</div></>;
     case "faqs": return <>{head}{s.items.map(([q, a]) => <details key={q}><summary>{q}</summary><p><Rich text={a} /></p></details>)}</>;
     case "cta": return (
-      <p><EmailButton className="btn or" subject={`Enquiry – ${page.title}`} lines={[s.message + ".", pageNotes[page.slug] || "", "", "Please share the details and pricing."]}>{s.label}</EmailButton></p>
+      <p><EmailButton className="btn" subject={`Enquiry – ${page.title}`} lines={[s.message + ".", pageNotes[page.slug] || "", "", "Please share the details and pricing."]}>{s.label}</EmailButton></p>
     );
     case "pricing": return (
       <>{head}{s.note && <p>{s.note}</p>}

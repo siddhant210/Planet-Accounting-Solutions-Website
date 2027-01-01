@@ -29,19 +29,19 @@ const buildBody = (lines) =>
   ["Hello Planet Accounting Solutions team,", "", ...lines, "", "Thank you,", "[Your name]", "[Company name]", "[Phone number]"].join("\r\n");
 
 // Opens the visitor's mail app with the draft filled in
-export const mailLink = (subject, lines) =>
-  `mailto:${company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody(lines))}`;
+export const mailLink = (subject, lines, to = company.email) =>
+  `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody(lines))}`;
 
 // Same draft, opened in Outlook on the web (Outlook.com / Microsoft 365)
-export const outlookLink = (subject, lines) =>
-  `https://outlook.office.com/mail/deeplink/compose?to=${company.email}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody(lines))}`;
+export const outlookLink = (subject, lines, to = company.email) =>
+  `https://outlook.office.com/mail/deeplink/compose?to=${to}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody(lines))}`;
 
 // Plain text of the draft, for the "Copy email text" option
-export const draftText = (subject, lines) => `To: ${company.email}\r\nSubject: ${subject}\r\n\r\n${buildBody(lines)}`;
+export const draftText = (subject, lines, to = company.email) => `To: ${to}\r\nSubject: ${subject}\r\n\r\n${buildBody(lines)}`;
 
 // Same draft, opened in Gmail on the web
-export const gmailLink = (subject, lines) =>
-  `https://mail.google.com/mail/?view=cm&fs=1&to=${company.email}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody(lines))}`;
+export const gmailLink = (subject, lines, to = company.email) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody(lines))}`;
 
 // Extra question added to the draft, depending on the service chosen in the quote form
 export const serviceNotes = {

@@ -1,6 +1,9 @@
-// Loads tracking tools, but only those whose ID is set (see .env.example).
+"use client";
+// Loads tracking tools after the visitor clicks "Accept All" (lib/consent.js), and only those whose ID is set (see .env.example).
 // If a Tag Manager ID is set, GA4 is expected to be configured inside Tag Manager, so it is not loaded twice.
 import Script from "next/script";
+import { useEffect, useState } from "react";
+import { getConsent, CONSENT_EVENT } from "@/lib/consent";
 import ClickTracker from "./ClickTracker";
 
 const clean = (id) => (/^[A-Za-z0-9-]+$/.test(id || "") ? id : "");
@@ -9,7 +12,14 @@ const GA4 = clean(process.env.NEXT_PUBLIC_GA4_ID);
 const CLARITY = clean(process.env.NEXT_PUBLIC_CLARITY_ID);
 
 export default function Analytics() {
-  if (!GTM && !GA4 && !CLARITY) return null;
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    const read = () => setAllowed(getConsent() === "all");
+    read();
+    window.addEventListener(CONSENT_EVENT, read);
+    return () => window.removeEventListener(CONSENT_EVENT, read);
+  }, []);
+  if (!allowed || (!GTM && !GA4 && !CLARITY)) return null;
   return (
     <>
       {GTM && <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');`}</Script>}
