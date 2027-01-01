@@ -27,7 +27,7 @@ export default function Post({ params }) {
   const trail = [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path }];
   const faqs = post.sections.filter((s) => s.type === "faqs").flatMap((s) => s.items);
   return (
-    <main className="pg"><article className="w">
+    <main className="pg"><div className="read" aria-hidden="true" /><article className="w">
       <JsonLd graph={pageGraph({ path, title: post.seoTitle, description: post.seoDescription, trail, faqs, article: post, updated: post.updated })} />
       <Breadcrumbs trail={trail} />
       <h1>{post.title}</h1>

@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import EmailButton from "./EmailButton";
+import Glide from "./Glide";
+import HoldButton from "./HoldButton";
+import ProgressButton from "./ProgressButton";
 import Captcha, { getPass, clearPass } from "./Captcha";
 import { Next, SendIcon } from "./ButtonIcons";
 import { languages, chatText } from "@/data/chatText";
@@ -31,6 +34,8 @@ export default function Chat() {
   useEffect(() => {
     const onAsk = (e) => send(e.detail);
     window.addEventListener("planet-q", onAsk);
+    // A question typed in the search box of another page
+    try { const q = sessionStorage.getItem("planet-ask"); if (q) { sessionStorage.removeItem("planet-ask"); send(q); } } catch {}
     return () => window.removeEventListener("planet-q", onAsk);
   }, []);
 
@@ -71,14 +76,15 @@ export default function Chat() {
       <div className="s">
         <h3 style={{ fontSize: 22 }}>{t.title}</h3>
         <p style={{ marginTop: 8 }}>{t.intro}</p>
-        <div className="langs" role="group" aria-label={t.chooseLang}>
+        <Glide className="langs" watch={lang} role="group" aria-label={t.chooseLang}>
           {languages.map((l) => (
             <button key={l.code} type="button" aria-pressed={lang === l.code} onClick={() => pickLang(l.code)}>{l.label}</button>
           ))}
-        </div>
+        </Glide>
         <div className="starters">
           {t.starters.map((q) => <button key={q} type="button" className="chip" onClick={() => send(q)}>{q}<Next /></button>)}
         </div>
+        {msgs.length > 0 && !busy && <HoldButton onConfirm={() => setMsgs([])}>{t.clear}</HoldButton>}
       </div>
       <div className="ch">
         <div id="log" ref={log} aria-live="polite">
@@ -89,7 +95,7 @@ export default function Chat() {
               {m.question && <> <EmailButton className="emlink" subject="Question from website chat" lines={["I have a question:", m.question, "", "Please reply by email or call me back."]}>{t.email}</EmailButton></>}
             </div>
           ))}
-          {busy && msgs[msgs.length - 1]?.role === "user" && <div className="m bot typing" aria-label={t.thinking}><i /><i /><i /></div>}
+          {busy && msgs[msgs.length - 1]?.role === "user" && <div className="m bot sk-m" role="status" aria-label={t.thinking}><i className="sk" /><i className="sk" /><i className="sk" /></div>}
           {needCheck && (
             <div className="m bot cap-m">
               <Captcha compact onPass={() => { setNeedCheck(false); const q = pending.current; pending.current = null; if (q) setTimeout(() => send(q), 0); }} />
@@ -98,7 +104,7 @@ export default function Chat() {
         </div>
         <form className="in" onSubmit={(e) => { e.preventDefault(); send(); }}>
           <input value={text} onChange={(e) => setText(e.target.value)} placeholder={t.placeholder} aria-label={t.placeholder} lang={lang} />
-          <button className="btn" disabled={busy || needCheck}>{t.send}<SendIcon /></button>
+          <ProgressButton state={busy ? "busy" : "idle"} disabled={needCheck}>{t.send}<SendIcon /></ProgressButton>
         </form>
       </div>
     </div>

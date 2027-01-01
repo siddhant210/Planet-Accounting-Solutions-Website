@@ -1,5 +1,6 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
+import JumpTabs from "@/components/JumpTabs";
 import Related from "@/components/Related";
 import QuoteForm from "@/components/QuoteForm";
 import JsonLd from "@/components/JsonLd";
@@ -18,6 +19,7 @@ const groups = [
   ["Make Tally fit your business", ["tally-customization", "tally-tdl-development", "tally-integration", "tally-automation", "custom-app-development"]],
   ["Keep Tally running", ["tally-support", "tally-amc", "tally-data-recovery", "tally-on-cloud"]],
 ];
+const tabs = [{ id: "start", label: "Start" }, { id: "fit", label: "Customise" }, { id: "run", label: "Support" }, { id: "areas", label: "Areas" }, { id: "quote", label: "Quotation" }];
 const card = (slug) => { const p = servicePages.find((x) => x.slug === slug); return { href: `/${slug}`, title: p.nav, text: p.summary }; };
 
 export default function Services() {
@@ -28,8 +30,9 @@ export default function Services() {
       <h1>Tally Services</h1>
       <p className="lead">Planet Accounting Solutions helps businesses buy, set up, adapt and maintain TallyPrime. Choose a service below, or tell us the problem and we will suggest where to start.</p>
       <ContactRow topic="Tally services" demo="Book a consultation" />
-      {groups.map(([heading, slugs]) => <Related key={heading} heading={heading} items={slugs.map(card)} />)}
-      <Related heading="Where we work" items={locationPages.map((p) => ({ href: `/${p.slug}`, title: `Tally partner in ${p.nav}`, text: p.summary }))} />
+      <JumpTabs label="Parts of this page" items={tabs} />
+      {groups.map(([heading, slugs], i) => <Related key={heading} id={tabs[i].id} heading={heading} items={slugs.map(card)} />)}
+      <Related id="areas" heading="Where we work" items={locationPages.map((p) => ({ href: `/${p.slug}`, title: `Tally partner in ${p.nav}`, text: p.summary }))} />
       <h2 id="quote">Get a quotation</h2>
       <p>Tell us what you need. We reply within 24 hours.</p>
       <QuoteForm />

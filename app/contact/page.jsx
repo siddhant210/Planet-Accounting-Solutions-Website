@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
 import QuoteForm from "@/components/QuoteForm";
+import MapFrame from "@/components/MapFrame";
 import JsonLd from "@/components/JsonLd";
 import { company } from "@/data/site";
 import { locationPages } from "@/data/locations";
@@ -32,7 +33,7 @@ export default function Contact() {
       <QuoteForm />
       <h2>Find our office</h2>
       <p>Please call before you visit so that the right person is available.</p>
-      <iframe className="map" src={mapEmbed} title={`Map to ${company.name}, Airoli`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+      <MapFrame src={mapEmbed} title={`Map to ${company.name}, Airoli`} />
       <Related heading="Areas we serve" items={locationPages.map((p) => ({ href: `/${p.slug}`, title: `Tally partner in ${p.nav}`, text: p.summary }))} />
     </div></main>
   );

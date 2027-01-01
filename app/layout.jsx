@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import Analytics from "@/components/Analytics";
 import CookieConsent from "@/components/CookieConsent";
+import Motion from "@/components/Motion";
 import Reveal from "@/components/Reveal";
 import { SITE_URL, businessNode, websiteNode } from "@/lib/seo";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <CookieConsent />
         <Reveal />
+        <Motion />
         <Analytics />
       </body>
     </html>
