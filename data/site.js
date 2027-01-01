@@ -91,6 +91,8 @@ export const hero = {
   title: "Tally solutions that keep your business",
   highlight: "in orbit",
   text: "Planet Accounting Solutions is a 5 Star Tally partner in Airoli. We supply TallyPrime licences, cloud and TSS, and handle implementation, customisation, integration, training and support, with over 15 years of experience.",
+  // Questions shown as buttons in the hero AI card
+  questions: ["Which service do I need?", "What does TSS include?", "How much is Tally Cloud?", "Tell me about TallyDrive"],
 };
 
 export const stats = [

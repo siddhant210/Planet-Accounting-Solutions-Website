@@ -7,7 +7,6 @@ import { company } from "@/data/site";
 import { pageMeta, pageGraph } from "@/lib/seo";
 import { dateText } from "@/lib/text";
 import PageSections from "@/components/PageSections";
-import PageHead from "@/components/PageHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
@@ -28,14 +27,11 @@ export default function Post({ params }) {
   const trail = [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path }];
   const faqs = post.sections.filter((s) => s.type === "faqs").flatMap((s) => s.items);
   return (
-    <main className="pg"><article>
+    <main className="pg"><article className="w">
       <JsonLd graph={pageGraph({ path, title: post.seoTitle, description: post.seoDescription, trail, faqs, article: post, updated: post.updated })} />
-      <PageHead>
       <Breadcrumbs trail={trail} />
       <h1>{post.title}</h1>
       <p className="by">By the <Link className="tl" href="/about">{company.name}</Link> team · Updated <time dateTime={post.updated}>{dateText(post.updated)}</time></p>
-      </PageHead>
-      <div className="w">
       <PageSections page={post} />
       <h2>Sources</h2>
       <ul className="src">{post.sources.map(([label, href]) => <li key={href}><a className="tl" href={href} target="_blank" rel="noopener">{label}</a></li>)}</ul>
@@ -44,6 +40,6 @@ export default function Post({ params }) {
       <ContactRow topic={post.title} demo="Book a consultation" />
       <Related heading="Related services" items={post.related.map(pageBySlug).map((p) => ({ href: `/${p.slug}`, title: p.title, text: p.summary }))} />
       <Related heading="More guides" items={posts.filter((p) => p !== post).slice(0, 3).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.summary }))} />
-    </div></article></main>
+    </article></main>
   );
 }

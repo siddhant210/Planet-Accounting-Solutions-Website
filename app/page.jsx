@@ -1,6 +1,6 @@
 // Home page: the order of sections is defined here. Move or remove lines to change the layout.
 import Hero from "@/components/Hero";
-import { About, Products, Services, Testimonials, Addons, Areas, HomeFaqs } from "@/components/Sections";
+import { Stats, About, Products, Services, Testimonials, Addons, Areas, HomeFaqs } from "@/components/Sections";
 import ChatSection from "@/components/ChatSection";
 import QuoteSection from "@/components/QuoteSection";
 import JsonLd from "@/components/JsonLd";
@@ -16,6 +16,7 @@ export default function Home() {
     <main>
       <JsonLd graph={pageGraph({ path: "/", title, description, faqs: homeFaqs })} />
       <Hero />
+      <Stats />
       <About />
       <Products />
       <Services />

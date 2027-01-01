@@ -5,7 +5,6 @@ import { pages, pageBySlug, trailFor } from "@/data/pages";
 import { posts } from "@/data/posts";
 import { pageMeta, pageGraph } from "@/lib/seo";
 import PageSections from "@/components/PageSections";
-import PageHead from "@/components/PageHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
@@ -31,19 +30,15 @@ export default function Page({ params }) {
   const guides = posts.filter((p) => p.related.includes(page.slug)).slice(0, 3).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, text: p.summary }));
   const [first, ...rest] = page.sections;
   return (
-    <main className={legal ? "pg doc" : "pg"}>
+    <main className={legal ? "pg doc" : "pg"}><div className="w">
       <JsonLd graph={pageGraph({
         path: `/${page.slug}`, title: page.seoTitle, description: page.seoDescription, trail, faqs, updated: page.updated,
         service: legal ? undefined : { name: page.title, areas: page.areas },
       })} />
-      <PageHead plain={legal}>
-        <Breadcrumbs trail={trail} />
-        <h1>{page.title}</h1>
-        {!legal && <PageSections page={{ ...page, sections: [first] }} />}
-        {!legal && <ContactRow topic={page.title} />}
-      </PageHead>
-      <div className="w">
-      {legal && <PageSections page={{ ...page, sections: [first] }} />}
+      <Breadcrumbs trail={trail} />
+      <h1>{page.title}</h1>
+      <PageSections page={{ ...page, sections: [first] }} />
+      {!legal && <ContactRow topic={page.title} />}
       {page.slug === "tally-support" && <>
         <h2 id="support-form">Request support</h2>
         <p>Tell us the problem and we will have the details ready when we call you.</p>

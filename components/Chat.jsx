@@ -27,6 +27,11 @@ export default function Chat() {
   const pickLang = (code) => { setLang(code); try { localStorage.setItem("planet-lang", code); } catch {} };
 
   useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [msgs, busy, needCheck]);
+  useEffect(() => {
+    const onAsk = (e) => send(e.detail);
+    window.addEventListener("planet-q", onAsk);
+    return () => window.removeEventListener("planet-q", onAsk);
+  }, []);
 
   async function send(q) {
     const content = (q ?? text).trim();

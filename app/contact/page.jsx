@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PageHead from "@/components/PageHead";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ContactRow from "@/components/ContactRow";
 import Related from "@/components/Related";
@@ -17,15 +16,12 @@ const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(`${company.
 
 export default function Contact() {
   return (
-    <main className="pg">
+    <main className="pg"><div className="w">
       <JsonLd graph={pageGraph({ path: "/contact", title, description, trail, pageType: "ContactPage" })} />
-      <PageHead>
       <Breadcrumbs trail={trail} />
       <h1>Contact Us</h1>
       <p className="lead">For Tally sales, support or a demo, call or message us. We reply to email enquiries within 24 hours.</p>
       <ContactRow topic="Tally enquiry" />
-      </PageHead>
-      <div className="w">
       <div className="fl">
         <div><b>Sales</b><span>{company.phones.map((p) => <a key={p} className="tl blk" href={`tel:${p.replace(/-/g, "")}`}>{p}</a>)}<a className="tl blk" href={`mailto:${company.email}`}>{company.email}</a></span></div>
         <div><b>Support</b><span><a className="tl blk" href={`tel:${company.phones[1].replace(/-/g, "")}`}>{company.phones[1]}</a><a className="tl blk" href={`mailto:${company.supportEmail}`}>{company.supportEmail}</a><Link className="tl blk" href="/tally-support#support-form">Support request form</Link></span></div>

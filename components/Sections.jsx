@@ -1,11 +1,18 @@
 // Static home-page sections. Text lives in data/site.js and data/products.js.
 import Link from "next/link";
-import { company, about, services, alsoProvide, testimonials, waLink, serviceMessage, homeFaqs } from "@/data/site";
+import { company, stats, about, services, alsoProvide, testimonials, waLink, serviceMessage, homeFaqs } from "@/data/site";
 import { products, addons } from "@/data/products";
 import { locationPages } from "@/data/locations";
 import Rich from "./Rich";
 import Rows from "./Rows";
-import SpotlightCard from "./SpotlightCard";
+
+export function Stats() {
+  return (
+    <div className="stats"><div className="w"><div className="sg">
+      {stats.map((s) => <div key={s.label}><b>{s.value}</b><span>{s.label}</span></div>)}
+    </div></div></div>
+  );
+}
 
 export function About() {
   return (
@@ -30,28 +37,11 @@ export function About() {
 const badges = { tallydrive: "Free with active TSS", server: "For 10+ users", "tally-2fa": "30 days free trial" };
 const fromPrice = (text) => text.match(/From (₹[\d,]+(?:\/\w+| per user per month)?)/)?.[1];
 
-const note = (p) => { const price = fromPrice(p.summary); return price ? `From ${price}` : badges[p.slug] || "Price on request"; };
-const text = (p) => p.summary.replace(/\s*From ₹.*$/, "");
-
-// Shown first, as large cards. The rest follow as a list.
-const featured = ["tss", "cloud", "whatsapp"];
-const light = { "--spotlight-card-surface": "var(--sf)", "--spotlight-card-border": "var(--ln)", "--spotlight-card-shadow": "none" };
-
 export function ProductGrid() {
-  const isTop = (p) => featured.includes(p.slug);
-  return (
-    <>
-      <div className="tiles">{products.filter(isTop).map((p) => (
-        <SpotlightCard className="tile" key={p.slug} style={light} spotlightColor="var(--glow)" intensity={0.35} spotlightSize={320}>
-          <Link href={`/${p.slug}`}>
-            <span className={`globe g-${p.slug}`} aria-hidden="true" />
-            <h3>{p.title}</h3><p>{text(p)}</p><span className="rn">{note(p)}</span>
-          </Link>
-        </SpotlightCard>
-      ))}</div>
-      <Rows items={products.filter((p) => !isTop(p)).map((p) => ({ href: `/${p.slug}`, title: p.title, text: text(p), note: note(p) }))} />
-    </>
-  );
+  return <Rows items={products.map((p) => {
+    const price = fromPrice(p.summary);
+    return { href: `/${p.slug}`, title: p.title, text: p.summary.replace(/\s*From ₹.*$/, ""), note: price ? `From ${price}` : badges[p.slug] || "Price on request" };
+  })} />;
 }
 
 // List of products, also used on /products
@@ -92,7 +82,7 @@ export function Services() {
 
 export function Testimonials() {
   return (
-    <section className="deep"><div className="w">
+    <section className="alt"><div className="w">
       <h2>What our clients say</h2>
       <div className="tm">{testimonials.map((t) => <figure key={t.name}><blockquote>{t.text}</blockquote><figcaption>{t.name}</figcaption></figure>)}</div>
     </div></section>
