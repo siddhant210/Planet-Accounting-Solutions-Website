@@ -1,5 +1,5 @@
 "use client";
-// Support request form: builds an email draft to company.supportEmail. Nothing is stored on this website.
+// Support request form: builds an email draft to company.email. Nothing is stored on this website.
 import Link from "next/link";
 import { useState } from "react";
 import { company, waLink } from "@/data/site";
@@ -36,12 +36,12 @@ export default function SupportForm() {
         I consent to Planet Accounting Solutions processing my contact details, Tally Serial Number, and diagnostic logs to provide technical support. Where business or accounting records are shared during troubleshooting, I confirm that I am authorized as the Data Fiduciary to instruct Planet Accounting Solutions to process this data on my behalf under the <Link className="tl" href="/terms" target="_blank">Terms of Service</Link> and <Link className="tl" href="/privacy" target="_blank">Privacy Policy</Link>.
       </ConsentField>
       <div className="f fm-b">
-        <EmailButton className="btn" to={company.supportEmail} allow={consent.ask} subject="Tally support request" lines={lines}><MailIcon />Draft support email</EmailButton>
+        <EmailButton className="btn" allow={consent.ask} subject="Tally support request" lines={lines}><MailIcon />Draft support email</EmailButton>
         {consent.agreed
           ? <a className="btn g" target="_blank" rel="noopener" data-place="support-form" href={wa}><WaIcon />Send on WhatsApp</a>
           : <button type="button" className="btn g" onClick={consent.ask}><WaIcon />Send on WhatsApp</button>}
       </div>
-      <p className="mailnote">The email goes to <b>{company.supportEmail}</b>. You can check it before you send it. Please do not share passwords here.</p>
+      <p className="mailnote">The email goes to <b>{company.email}</b>. You can check it before you send it. Please do not share passwords here.</p>
     </div>
   );
 }

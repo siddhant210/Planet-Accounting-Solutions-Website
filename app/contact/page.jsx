@@ -25,7 +25,7 @@ export default function Contact() {
       <ContactRow topic="Tally enquiry" />
       <div className="fl">
         <div><b>Sales</b><span>{company.phones.map((p) => <a key={p} className="tl blk" href={`tel:${p.replace(/-/g, "")}`}>{p}</a>)}<a className="tl blk" href={`mailto:${company.email}`}>{company.email}</a></span></div>
-        <div><b>Support</b><span><a className="tl blk" href={`tel:${company.phones[1].replace(/-/g, "")}`}>{company.phones[1]}</a><a className="tl blk" href={`mailto:${company.supportEmail}`}>{company.supportEmail}</a><Link className="tl blk" href="/tally-support#support-form">Support request form</Link></span></div>
+        <div><b>Support</b><span><a className="tl blk" href={`tel:${company.phones[1].replace(/-/g, "")}`}>{company.phones[1]}</a><a className="tl blk" href={`mailto:${company.email}`}>{company.email}</a><Link className="tl blk" href="/tally-support#support-form">Support request form</Link></span></div>
         <div><b>Office</b><span>{company.name}<br />{company.address}<br /><a className="tl" href={mapsLink} target="_blank" rel="noopener">Get directions</a></span></div>
       </div>
       <h2 id="quote">Send an enquiry</h2>

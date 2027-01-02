@@ -13,7 +13,7 @@ export function GET() {
   const body = [
     `# ${company.name}\n`,
     `> 5 Star Tally partner in Airoli, Navi Mumbai, India. Sells and renews TallyPrime licences and TSS, and provides implementation, customization, integration, cloud, training, AMC and support. Visits clients in Navi Mumbai, Mumbai and Thane; works remotely across India.\n`,
-    `- Address: ${company.address}\n- Phone: ${company.phones.join(", ")}\n- Email: ${company.email} (sales), ${company.supportEmail} (support)\n- Partner listing: ${company.tallyDirectory}\n`,
+    `- Address: ${company.address}\n- Phone: ${company.phones.join(", ")}\n- Email: ${company.email} (sales and support)\n- Partner listing: ${company.tallyDirectory}\n`,
     list("Services", kind("service")),
     list("Products and add-ons", kind("product", "addon")),
     list("Areas served", kind("location")),

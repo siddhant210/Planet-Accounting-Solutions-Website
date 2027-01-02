@@ -94,7 +94,7 @@ export const legal = [
       { type: "legal", heading: "5. Duplicate Payments & Refund Processing", body: [
         [
           "In the event of a verified duplicate payment or billing error, the excess amount will be refunded to the original payment method within 7 to 10 business days of written confirmation.",
-          "To request a cancellation or billing review, email erp@planetsol.co.in or tally.support@planetsol.co.in with your invoice number and payment reference.",
+          "To request a cancellation or billing review, email erp@planetsol.co.in with your invoice number and payment reference.",
         ],
       ] },
     ],
@@ -153,7 +153,7 @@ export const legal = [
       { type: "legal", heading: "7. Grievance Redressal & Contact", body: [
         "For privacy inquiries, data rights requests, or grievances, please contact our designated representative:",
         [
-          ["Email", "tally.support@planetsol.co.in / erp@planetsol.co.in"],
+          ["Email", "erp@planetsol.co.in"],
           ["Phone", "+91-9223300465 / +91-9004662559"],
           ["Address", "Planet Accounting Solutions, R-181, Sector 4, Airoli, Navi Mumbai – 400708"],
         ],

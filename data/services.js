@@ -111,7 +111,7 @@ export const servicePages = [
       { type: "faqs", heading: "Questions about Tally support", items: [
         ["Do you give on-site Tally support near me?", "Our office is in Airoli, and we arrange on-site visits in Navi Mumbai, Mumbai and Thane. Many problems are solved faster by phone or remote session, so we usually start there."],
         ["Can you support me if I bought Tally elsewhere?", "Yes. Contact us with your serial number and the problem, and we will tell you how we can help."],
-        ["How do I contact Tally support at Planet?", "Call +91-9223300465 or +91-9004662559, send a WhatsApp message to +91-9223300465, or email tally.support@planetsol.co.in."],
+        ["How do I contact Tally support at Planet?", "Call +91-9223300465 or +91-9004662559, send a WhatsApp message to +91-9223300465, or email erp@planetsol.co.in."],
         ["Is remote support safe?", "You start the session, you can watch everything on your screen and you can end it at any time. Close other private files before you connect."],
         ["Do you support Tally.ERP 9?", "Tally.ERP 9 is no longer sold. We can help you move to TallyPrime; see [Tally data migration](/tally-data-migration)."],
       ] },
