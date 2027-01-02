@@ -395,7 +395,6 @@ a:hover > .ico, .card:hover .ico { background: var(--pr); color: var(--on); tran
 .soc a { transition: transform .2s, background-color .2s; } .soc a:hover { transform: translateY(-3px); } .brand img { transition: transform .8s cubic-bezier(.3, .9, .3, 1); } .brand:hover img { transform: rotate(360deg); }
 
 /* Home page top */
-.hero { position: relative; isolation: isolate; overflow: hidden; } .silk { position: absolute; inset: 0; z-index: -1; } .silk > div { opacity: .5; } .silk { mix-blend-mode: lighten; } :root[data-theme="dark"] .silk > div { opacity: .4; }
 .wd { display: inline-block; animation: focus .7s cubic-bezier(.2, .8, .2, 1) backwards; } @keyframes focus { from { opacity: 0; filter: blur(10px); transform: translateY(20px); } }
 .hero .w > div:first-child > p, .hero .w > div:first-child > .btn { animation: rise .7s .5s ease-out backwards; } .ask { animation: rise .8s .3s ease-out backwards; box-shadow: 0 24px 50px -20px rgba(0, 20, 18, .55); } @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 .orb { position: relative; margin-left: .12em; white-space: nowrap; } .orb svg { position: absolute; left: -7%; top: -4%; width: 114%; height: 118%; overflow: visible; transform: rotate(-5deg); pointer-events: none; } .orb ellipse { fill: none; stroke: #f0b04f; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; animation: draw 1.4s .9s ease-in-out backwards; } @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
