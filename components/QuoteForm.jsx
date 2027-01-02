@@ -36,7 +36,7 @@ export default function QuoteForm({ service }) {
       <label>Team size<select value={size} onChange={(e) => setSize(e.target.value)}>{quoteSizes.map((s) => <option key={s}>{s}</option>)}</select></label>
       <label>Name or company<input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your company name" /></label>
       <ConsentField field={consent.field} id="consent-quote">
-        I consent to Planet Accounting Solutions collecting and processing my name, contact details, and business requirements to respond to my inquiry, provide quotations, and send service updates. I understand I may withdraw my consent or exercise my data rights at any time by emailing <a className="tl" href={`mailto:${company.supportEmail}`}>{company.supportEmail}</a>, as detailed in the <Link className="tl" href="/privacy" target="_blank">Privacy Policy</Link>.
+        I consent to Planet Accounting Solutions collecting and processing my name, contact details, and business requirements to respond to my inquiry, provide quotations, and send service updates. I understand I may withdraw my consent or exercise my data rights at any time by emailing <a className="tl" href={`mailto:${company.email}`}>{company.email}</a>, as detailed in the <Link className="tl" href="/privacy" target="_blank">Privacy Policy</Link>.
       </ConsentField>
       <div className="f fm-b">
         <EmailButton className="btn" allow={consent.ask} subject={subject} lines={lines}><MailIcon />Draft my quote email</EmailButton>

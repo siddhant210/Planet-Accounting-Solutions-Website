@@ -31,8 +31,7 @@ export default function About() {
         <tr><th scope="row">Name</th><td>{company.name}</td></tr>
         <tr><th scope="row">Office</th><td>{company.address}</td></tr>
         <tr><th scope="row">Phone</th><td>{company.phones.join(", ")}</td></tr>
-        <tr><th scope="row">Sales email</th><td>{company.email}</td></tr>
-        <tr><th scope="row">Support email</th><td>{company.supportEmail}</td></tr>
+        <tr><th scope="row">Email</th><td>{company.email}</td></tr>
       </tbody></table></div>
       <h2>What clients say</h2>
       <div className="fl">{testimonials.map((t) => <div key={t.name}><b>{t.name}</b><span>{t.text}</span></div>)}</div>

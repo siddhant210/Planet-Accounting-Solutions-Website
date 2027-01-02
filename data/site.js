@@ -4,8 +4,7 @@ export const company = {
   tagline: "AUTHORISED TALLY PARTNER · 5 STAR",
   address: "R-181, Sector 4, Airoli, Navi Mumbai – 400708",
   phones: ["+91-9004662559", "+91-9223300465"],
-  email: "erp@planetsol.co.in", // all enquiry emails are drafted to this address
-  supportEmail: "tally.support@planetsol.co.in",
+  email: "erp@planetsol.co.in", // all enquiry and support emails are drafted to this address
   whatsapp: "919223300465",
   // ---- Used for Google's structured data (lib/seo.js). Leave a value empty until you have confirmed it. ----
   tallyDirectory: "https://tallysolutions.com/partners/planet-accounting-solutions/", // Tally's own listing: proof of partner status
