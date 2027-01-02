@@ -2,14 +2,13 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { hero } from "@/data/site";
 import HeroQuestions from "./HeroQuestions";
-import HeroSilk from "./HeroSilk";
 import { Go, GridIcon } from "./ButtonIcons";
 
 const words = hero.title.split(" ");
 
 export default function Hero() {
   return (
-    <div className="hero"><HeroSilk /><div className="w">
+    <div className="hero"><div className="w">
       <div>
         <h1>
           {words.map((x, i) => <Fragment key={i}><span className="wd" style={{ animationDelay: `${i * 60}ms` }}>{x}</span> </Fragment>)}
